@@ -1,1754 +1,1379 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ACCESSUG.SCH | Smart School Management Platform</title>
-
-<style>
-/* =========================================================
-   ACCESS UG — PREMIUM LOGIN REDESIGN
-   Visual layer redesigned from the supplied reference.
-   Existing IDs/classes required by the login logic are kept.
-   ========================================================= */
-
-:root{
-    --navy:#061a3b;
-    --navy-2:#082b61;
-    --blue:#1d5fe9;
-    --blue-2:#3e7cff;
-    --blue-soft:#eaf1ff;
-    --ink:#12264b;
-    --muted:#73809a;
-    --line:#dce4f0;
-    --white:#ffffff;
-    --bg:#f5f7fb;
-    --success:#2fc477;
-    --radius:22px;
-    --shadow:0 24px 70px rgba(7,28,67,.16);
-}
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-html{
-    scroll-behavior:smooth;
-}
-
-body{
-    min-height:100vh;
-    font-family:Inter, "Segoe UI", Arial, sans-serif;
-    background:var(--bg);
-    color:var(--ink);
-    overflow-x:hidden;
-}
-
-button,
-input,
-select{
-    font:inherit;
-}
-
-/* =========================================================
-   PAGE SHELL
-   ========================================================= */
-
-.site-background{
-    min-height:100vh;
-    padding:18px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:
-        radial-gradient(circle at 7% 15%, rgba(54,111,235,.09), transparent 28%),
-        radial-gradient(circle at 95% 85%, rgba(36,92,210,.08), transparent 30%),
-        #f4f6fa;
-}
-
-.portal-shell{
-    width:min(1420px, 100%);
-    min-height:min(860px, calc(100vh - 36px));
-    display:grid;
-    grid-template-columns:1.06fr .94fr;
-    position:relative;
-    overflow:hidden;
-    border-radius:30px;
-    background:#fff;
-    box-shadow:
-        0 35px 90px rgba(8,28,62,.18),
-        0 8px 25px rgba(8,28,62,.07);
-}
-
-/* =========================================================
-   LEFT WELCOME PANEL
-   ========================================================= */
-
-.welcome-panel{
-    position:relative;
-    min-height:820px;
-    padding:42px 54px 34px;
-    overflow:hidden;
-    isolation:isolate;
-    color:#fff;
-    background:
-        linear-gradient(135deg, rgba(4,20,51,.97), rgba(8,48,105,.93)),
-        #061a3b;
-}
-
-.welcome-panel::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    z-index:-3;
-    background:
-        linear-gradient(rgba(4,22,52,.28), rgba(4,22,52,.80)),
-        url("https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=80")
-        center/cover no-repeat;
-    opacity:.38;
-    filter:saturate(.75) contrast(1.05);
-}
-
-.welcome-panel::after{
-    content:"";
-    position:absolute;
-    width:760px;
-    height:760px;
-    right:-515px;
-    top:-80px;
-    border-radius:50%;
-    background:linear-gradient(120deg, rgba(42,110,255,.98), rgba(22,76,196,.96));
-    box-shadow:-18px 0 55px rgba(3,20,52,.28);
-    z-index:-1;
-}
-
-/* Inner curved white edge */
-.welcome-curve{
-    position:absolute;
-    z-index:1;
-    top:-70px;
-    right:-495px;
-    width:690px;
-    height:990px;
-    border-radius:50%;
-    border-left:5px solid rgba(255,255,255,.88);
-    pointer-events:none;
-}
-
-.welcome-content{
-    position:relative;
-    z-index:4;
-    max-width:560px;
-    height:100%;
-    display:flex;
-    flex-direction:column;
-}
-
-/* =========================================================
-   BRAND
-   ========================================================= */
-
-.brand{
-    display:flex;
-    align-items:center;
-    gap:13px;
-    text-decoration:none;
-    color:#fff;
-}
-
-.brand-mark{
-    width:45px;
-    height:45px;
-    flex:0 0 45px;
-    border:1px solid rgba(255,255,255,.55);
-    border-radius:13px;
-    display:grid;
-    place-items:center;
-    background:rgba(255,255,255,.11);
-    box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.22),
-        0 10px 25px rgba(0,0,0,.12);
-    backdrop-filter:blur(10px);
-}
-
-.brand-mark svg{
-    width:25px;
-    height:25px;
-    stroke:#fff;
-    fill:none;
-    stroke-width:1.8;
-    stroke-linecap:round;
-    stroke-linejoin:round;
-}
-.security-inline a{color:#174ea6;font-weight:800;text-decoration:none}
-.security-inline a:hover{text-decoration:underline}
-
-.brand-name{
-    font-size:17px;
-    line-height:1.05;
-    font-weight:850;
-    letter-spacing:-.35px;
-}
-
-.brand-tagline{
-    margin-top:4px;
-    font-size:9px;
-    letter-spacing:.15px;
-    color:rgba(255,255,255,.72);
-}
-
-/* =========================================================
-   WELCOME COPY
-   ========================================================= */
-
-.welcome-copy{
-    margin-top:110px;
-    max-width:475px;
-}
-
-.eyebrow-line{
-    width:42px;
-    height:2px;
-    margin-bottom:16px;
-    border-radius:20px;
-    background:#4d8aff;
-    box-shadow:0 0 15px rgba(77,138,255,.65);
-}
-
-.welcome-copy h1{
-    font-size:clamp(42px, 4.4vw, 66px);
-    line-height:.98;
-    letter-spacing:-3px;
-    font-weight:850;
-    margin-bottom:18px;
-}
-
-.welcome-copy p{
-    max-width:390px;
-    color:rgba(255,255,255,.72);
-    font-size:14px;
-    line-height:1.75;
-}
-
-/* =========================================================
-   FEATURE ROW
-   ========================================================= */
-
-.features{
-    display:grid;
-    grid-template-columns:repeat(3, minmax(0,1fr));
-    gap:25px;
-    max-width:530px;
-    margin-top:72px;
-}
-
-.feature{
-    min-width:0;
-}
-
-.feature-icon{
-    width:36px;
-    height:36px;
-    margin-bottom:12px;
-    display:grid;
-    place-items:center;
-    color:#fff;
-}
-
-.feature-icon svg{
-    width:100%;
-    height:100%;
-    fill:none;
-    stroke:currentColor;
-    stroke-width:1.45;
-    stroke-linecap:round;
-    stroke-linejoin:round;
-}
-.security-inline a{color:#174ea6;font-weight:800;text-decoration:none}
-.security-inline a:hover{text-decoration:underline}
-
-.feature h3{
-    font-size:11px;
-    font-weight:800;
-    margin-bottom:7px;
-}
-
-.feature p{
-    color:rgba(255,255,255,.57);
-    font-size:9px;
-    line-height:1.55;
-}
-
-/* =========================================================
-   HELP BAR
-   ========================================================= */
-
-.help-box{
-    margin-top:auto;
-    width:min(370px,100%);
-    padding:12px 15px;
-    display:flex;
-    align-items:center;
-    gap:11px;
-    border:1px solid rgba(255,255,255,.12);
-    border-radius:10px;
-    background:rgba(255,255,255,.055);
-    backdrop-filter:blur(12px);
-}
-
-.help-icon{
-    width:27px;
-    height:27px;
-    display:grid;
-    place-items:center;
-    flex:0 0 27px;
-    border-radius:50%;
-    color:#76a5ff;
-    background:rgba(57,115,231,.18);
-}
-
-.help-icon svg{
-    width:14px;
-    height:14px;
-    fill:none;
-    stroke:currentColor;
-    stroke-width:1.7;
-}
-
-.help-title{
-    font-size:9px;
-    font-weight:750;
-    margin-bottom:2px;
-}
-
-.help-text{
-    color:rgba(255,255,255,.46);
-    font-size:8px;
-    line-height:1.4;
-}
-
-.help-text a{
-    color:#74a1ff;
-    text-decoration:none;
-}
-
-/* =========================================================
-   RIGHT LOGIN PANEL
-   ========================================================= */
-
-.login-panel{
-    min-height:820px;
-    position:relative;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:48px 48px 44px;
-    background:
-        radial-gradient(circle at 80% 15%, rgba(63,120,241,.07), transparent 25%),
-        linear-gradient(135deg,#fbfcfe,#f5f7fb);
-}
-
-.login-panel::before{
-    content:"";
-    position:absolute;
-    width:330px;
-    height:330px;
-    right:-130px;
-    top:-120px;
-    border-radius:50%;
-    border:1px solid rgba(37,94,211,.08);
-}
-
-.login-panel::after{
-    content:"";
-    position:absolute;
-    width:240px;
-    height:240px;
-    left:-160px;
-    bottom:-130px;
-    border-radius:50%;
-    border:1px solid rgba(37,94,211,.06);
-}
-
-.login-wrapper{
-    width:min(440px,100%);
-    position:relative;
-    z-index:5;
-    animation:cardIn .7s cubic-bezier(.2,.75,.25,1) both;
-}
-
-@keyframes cardIn{
-    from{
-        opacity:0;
-        transform:translateY(24px) scale(.985);
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Proca Student MDM</title>
+  <meta name="description" content="Managed school student launcher, Chrome safety filter, and session portal powered by Proca." />
+  <meta name="theme-color" content="#061630" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Proca MDM" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./pwa-192x192.png" />
+  <style>
+    :root {
+      --navy-deep: #040F22;
+      --navy-mid: #081B38;
+      --royal: #1D63ED;
+      --sky: #38BDF8;
+      --gold: #FBBF24;
+      --glass: rgba(255, 255, 255, 0.20);
+      --glass-dark: rgba(8, 26, 40, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.24);
     }
-    to{
-        opacity:1;
-        transform:translateY(0) scale(1);
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: #061630;
+      color: #ffffff;
+      overflow-x: hidden;
     }
-}
+    .app-shell {
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      background: linear-gradient(180deg, #040F22 0%, #081B38 55%, #051329 100%);
+    }
+    .app-shell.launcher-bg {
+      background: linear-gradient(180deg, #0E344B 0%, #215B73 45%, #14425B 78%, #0B253A 100%);
+    }
+    .phone-frame {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding: max(12px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
+    }
+    .hidden { display: none !important; }
 
-/* =========================================================
-   LOGIN CARD
-   ========================================================= */
-
-.portal-card{
-    width:100%;
-    padding:38px 42px 32px;
-    border:1px solid rgba(207,216,229,.9);
-    border-radius:15px;
-    background:rgba(255,255,255,.97);
-    box-shadow:
-        0 22px 55px rgba(14,37,75,.12),
-        0 5px 16px rgba(14,37,75,.05);
-}
-
-.login-header{
-    text-align:center;
-    margin-bottom:26px;
-}
-
-.login-icon{
-    width:48px;
-    height:48px;
-    margin:0 auto 15px;
-    display:grid;
-    place-items:center;
-    border-radius:50%;
-    color:#1d58d4;
-    background:#edf3ff;
-    box-shadow:0 6px 16px rgba(36,91,211,.08);
-}
-
-.login-icon svg{
-    width:20px;
-    height:20px;
-    fill:none;
-    stroke:currentColor;
-    stroke-width:1.8;
-    stroke-linecap:round;
-    stroke-linejoin:round;
-}
-.security-inline a{color:#174ea6;font-weight:800;text-decoration:none}
-.security-inline a:hover{text-decoration:underline}
-
-.login-header h2{
-    color:#102754;
-    font-size:22px;
-    line-height:1.15;
-    font-weight:850;
-    letter-spacing:-.6px;
-    margin-bottom:7px;
-}
-
-.login-header p{
-    color:#7b879b;
-    font-size:10px;
-    line-height:1.55;
-}
-
-/* =========================================================
-   FORM
-   ========================================================= */
-
-.form-group{
-    margin-bottom:15px;
-}
-
-.form-group label{
-    display:flex;
-    align-items:center;
-    gap:5px;
-    margin-bottom:6px;
-    color:#304566;
-    font-size:9px;
-    line-height:1.2;
-    font-weight:800;
-}
-
-.input-box{
-    position:relative;
-}
-
-.input-box::before{
-    content:"";
-    position:absolute;
-    z-index:2;
-    left:11px;
-    top:50%;
-    width:13px;
-    height:13px;
-    transform:translateY(-50%);
-    opacity:.62;
-    background-repeat:no-repeat;
-    background-position:center;
-    background-size:contain;
-    pointer-events:none;
-}
-
-.form-group:nth-child(1) .input-box::before{
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6b83' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E");
-}
-
-.form-group:nth-child(2) .input-box::before{
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6b83' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='10' width='14' height='10' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");
-}
-
-.form-group:nth-child(3) .input-box::before{
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6b83' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21a8 8 0 0 0-16 0'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E");
-}
-
-.input-box input,
-.input-box select{
-    width:100%;
-    min-height:38px;
-    padding:10px 11px 10px 33px;
-    border:1px solid #dce4ef;
-    border-radius:6px;
-    outline:none;
-    color:#24395b;
-    background:#fff;
-    font-size:9px;
-    transition:border-color .2s ease, box-shadow .2s ease, background .2s ease;
-}
-
-.input-box select{
-    appearance:auto;
-    cursor:pointer;
-}
-
-.input-box input::placeholder{
-    color:#a4adba;
-}
-
-.input-box input:hover,
-.input-box select:hover{
-    border-color:#bccbe0;
-}
-
-.input-box input:focus,
-.input-box select:focus{
-    border-color:#2a63dc;
-    background:#fff;
-    box-shadow:0 0 0 3px rgba(42,99,220,.08);
-}
-
-/* =========================================================
-   REMEMBER / FORGOT
-   ========================================================= */
-
-.login-options{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    margin:-1px 0 17px;
-}
-
-.remember{
-    display:flex;
-    align-items:center;
-    gap:5px;
-    color:#7d899b;
-    font-size:8px;
-}
-
-.remember input{
-    width:11px;
-    height:11px;
-    accent-color:#1d58d4;
-}
-
-.forgot-link{
-    color:#3569cf;
-    text-decoration:none;
-    font-size:11px;
-    font-weight:700;
-}
-
-.forgot-link:hover{
-    text-decoration:underline;
-}
-
-/* =========================================================
-   LOGIN BUTTON
-   ========================================================= */
-
-.login-button{
-    position:relative;
-    width:100%;
-    min-height:38px;
-    border:0;
-    border-radius:6px;
-    background:linear-gradient(135deg,#09235a,#061a43);
-    color:#fff;
-    font-size:10px;
-    font-weight:800;
-    cursor:pointer;
-    overflow:hidden;
-    box-shadow:0 8px 18px rgba(7,29,73,.18);
-    transition:transform .2s ease, box-shadow .2s ease, opacity .2s ease;
-}
-
-.login-button::after{
-    content:"";
-    position:absolute;
-    top:0;
-    left:-120%;
-    width:65%;
-    height:100%;
-    transform:skewX(-25deg);
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
-    transition:left .55s ease;
-}
-
-.login-button:hover{
-    transform:translateY(-1px);
-    box-shadow:0 11px 25px rgba(7,29,73,.25);
-}
-
-.login-button:hover::after{
-    left:150%;
-}
-
-.login-button:active{
-    transform:translateY(0);
-}
-
-.login-button:disabled{
-    opacity:.65;
-    cursor:not-allowed;
-    transform:none;
-}
-
-/* =========================================================
-   SECURITY NOTE / COPYRIGHT
-   ========================================================= */
-
-.login-note{
-    margin-top:18px;
-    padding-top:13px;
-    border-top:1px solid #eef1f5;
-    text-align:center;
-    color:#9aa4b3;
-    font-size:11px;
-    line-height:1.55;
-}
-
-.login-note .security-inline{
-    display:inline-flex;
-    align-items:center;
-    gap:4px;
-}
-
-.security-inline svg{
-    width:13px;
-    height:13px;
-    fill:none;
-    stroke:#8090a8;
-    stroke-width:1.7;
-    stroke-linecap:round;
-    stroke-linejoin:round;
-}
-.security-inline a{color:#174ea6;font-weight:800;text-decoration:none}
-.security-inline a:hover{text-decoration:underline}
-
-/* =========================================================
-   TOP LOGIN LABEL
-   ========================================================= */
-
-.top-login{
-    position:absolute;
-    top:27px;
-    right:32px;
-    z-index:8;
-    padding:8px 13px;
-    border:1px solid #dce4ef;
-    border-radius:999px;
-    background:rgba(255,255,255,.75);
-    color:#24416f;
-    font-size:9px;
-    font-weight:800;
-    backdrop-filter:blur(10px);
-}
-
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
-
-@media(max-width:1050px){
-    .site-background{
-        padding:12px;
+    /* Shared Buttons & Inputs */
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 13px;
+      padding: 0 12px;
+      height: 48px;
+      border: 2px solid transparent;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    }
+    .input-wrap:focus-within { border-color: var(--sky); }
+    .input-wrap svg { flex-shrink: 0; color: #475569; }
+    .input-wrap input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 14.5px;
+      color: #0F172A;
+      padding: 0 10px;
+      font-weight: 500;
+    }
+    .btn-primary {
+      width: 100%;
+      height: 50px;
+      border: none;
+      border-radius: 13px;
+      background: #0E2954;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      transition: transform 0.12s, opacity 0.15s;
+    }
+    .btn-primary.blue { background: #1D63ED; }
+    .btn-primary:active { transform: scale(0.985); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #E2E8F0;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .portal-shell{
-        grid-template-columns:1fr;
-        min-height:auto;
+    /* Install Banner & Offline Pill */
+    .install-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(29, 99, 237, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      backdrop-filter: blur(10px);
+    }
+    .install-bar-text { font-size: 12px; color: #E0F2FE; line-height: 1.3; }
+    .install-btn {
+      flex-shrink: 0;
+      border: none;
+      border-radius: 999px;
+      background: #38BDF8;
+      color: #041328;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+    .offline-toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      background: #D97706;
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
 
-    .welcome-panel{
-        min-height:520px;
-        padding:35px 42px;
+    /* Crest SVG Styling */
+    .crest-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      user-select: none;
+    }
+    .crest-badge-pill {
+      margin-top: -10px;
+      background: #0B2242;
+      border: 2px solid #93C5FD;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 16px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .watermark-crest {
+      position: absolute;
+      right: -55px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.08;
+      pointer-events: none;
     }
 
-    .welcome-copy{
-        margin-top:80px;
+    /* Screen: Enrollment & Login */
+    .center-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 8px;
+      position: relative;
+      z-index: 2;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 370px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin: auto 0;
+    }
+    .auth-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 6px 0 0;
+      text-align: center;
+    }
+    .auth-sub {
+      font-size: 14px;
+      color: #CBD5E1;
+      margin: 0 0 8px;
+      text-align: center;
+    }
+    .error-msg {
+      width: 100%;
+      background: rgba(220, 38, 38, 0.2);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #FECACA;
+      font-size: 12.5px;
+      border-radius: 10px;
+      padding: 8px 12px;
+      text-align: center;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: #E2E8F0;
+      font-size: 13.5px;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    .status-strip {
+      background: rgba(10, 29, 59, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-size: 12px;
+      color: #CBD5E1;
+      text-align: center;
     }
 
-    .features{
-        margin-top:50px;
+    /* Screen: Launcher Home */
+    .launcher-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .top-pill-row {
+      display: flex;
+      justify-content: center;
+    }
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #16A34A;
+      color: #ffffff;
+    }
+    .conn-pill.offline { background: #D97706; }
+
+    .welcome-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .welcome-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .welcome-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .welcome-tag {
+      font-size: 11.5px;
+      color: #CBD5E1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .icon-sq-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
-    .welcome-panel::after{
-        width:800px;
-        height:520px;
-        right:-600px;
-        top:auto;
-        bottom:-300px;
+    .widgets-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .widget-card {
+      height: 132px;
+      border-radius: 20px;
+      background: var(--glass-dark);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .ring-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring-svg {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-90deg);
+    }
+    .clock-big {
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.5px;
+    }
+    .clock-date { font-size: 11px; color: #E2E8F0; margin-top: 2px; }
+    .clock-school { font-size: 13px; font-weight: 800; margin-top: 5px; text-align: center; }
+    .clock-note { font-size: 10px; color: #93C5FD; }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 44px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 0 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+    .search-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: #0F172A;
+      color: #38BDF8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .search-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #0F172A;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .search-go {
+      border: none;
+      background: #1D4ED8;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .welcome-curve{
-        display:none;
+    .active-class-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: rgba(8, 25, 40, 0.70);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 11.5px;
+    }
+    .dot-online {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22C55E;
+      display: inline-block;
     }
 
-    .login-panel{
-        min-height:650px;
-        padding:75px 25px 55px;
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      flex: 1;
+      align-content: start;
+    }
+    .app-tile {
+      aspect-ratio: 1 / 1;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 6px;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .app-tile:active { transform: scale(0.95); background: rgba(255, 255, 255, 0.32); }
+    .app-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+    }
+    .app-label {
+      margin-top: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #ffffff;
+      text-align: center;
+      line-height: 1.15;
+      max-width: 100%;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
     }
 
-    .top-login{
-        top:25px;
-        right:25px;
+    .dock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(12px);
+      margin-top: 4px;
     }
-}
-
-@media(max-width:650px){
-    .site-background{
-        padding:0;
-        display:block;
+    .dock-item {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      border: none;
     }
-
-    .portal-shell{
-        width:100%;
-        min-height:100vh;
-        border-radius:0;
-        box-shadow:none;
+    .dock-divider {
+      width: 1px;
+      height: 32px;
+      background: rgba(255, 255, 255, 0.4);
     }
-
-    .welcome-panel{
-        min-height:500px;
-        padding:28px 24px 28px;
-    }
-
-    .brand-mark{
-        width:40px;
-        height:40px;
-        flex-basis:40px;
-    }
-
-    .brand-name{
-        font-size:15px;
-    }
-
-    .welcome-copy{
-        margin-top:75px;
-    }
-
-    .welcome-copy h1{
-        font-size:43px;
-        letter-spacing:-2px;
-    }
-
-    .welcome-copy p{
-        font-size:12px;
-        max-width:330px;
-    }
-
-    .features{
-        grid-template-columns:1fr 1fr 1fr;
-        gap:12px;
-        margin-top:45px;
+    .wipe-btn {
+      border: none;
+      border-radius: 13px;
+      background: rgba(153, 27, 27, 0.90);
+      color: #ffffff;
+      padding: 7px 10px;
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 1.15;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
     }
 
-    .feature h3{
-        font-size:9px;
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
     }
-
-    .feature p{
-        font-size:7.5px;
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: #0F172A;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 20px;
+      padding: 20px;
+      color: #F8FAFC;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      max-height: 85dvh;
+      overflow-y: auto;
     }
-
-    .help-box{
-        width:100%;
-        margin-top:42px;
+    .trace-list {
+      background: #020617;
+      border: 1px solid #1E293B;
+      border-radius: 10px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      color: #93C5FD;
+      max-height: 150px;
+      overflow-y: auto;
+      margin: 10px 0;
+      white-space: pre-wrap;
     }
-
-    .login-panel{
-        min-height:auto;
-        padding:68px 16px 40px;
-    }
-
-    .portal-card{
-        padding:31px 23px 26px;
-        border-radius:13px;
-    }
-
-    .top-login{
-        top:20px;
-        right:20px;
-    }
-}
-
-@media(max-width:420px){
-    .welcome-panel{
-        min-height:525px;
-    }
-
-    .welcome-copy h1{
-        font-size:38px;
-    }
-
-    .features{
-        grid-template-columns:1fr;
-        gap:18px;
-    }
-
-    .feature{
-        display:grid;
-        grid-template-columns:34px 1fr;
-        column-gap:10px;
-    }
-
-    .feature-icon{
-        grid-row:span 2;
-        margin:0;
-    }
-
-    .feature h3{
-        margin:1px 0 4px;
-    }
-
-    .login-header h2{
-        font-size:20px;
-    }
-}
-
-@media(prefers-reduced-motion:reduce){
-    *,
-    *::before,
-    *::after{
-        animation-duration:.01ms !important;
-        animation-iteration-count:1 !important;
-        transition-duration:.01ms !important;
-        scroll-behavior:auto !important;
-    }
-}
-</style>
-<style id="accessug-premium-overrides">
-:root{--navy:#071b3a;--navy2:#0b2d5c;--blue:#1769d2;--sky:#eaf2ff;--line:#d9e3f0;--text:#10233f;--muted:#64748b;--white:#fff;--green:#0f9f6e;--red:#d64545;--amber:#c47a00}
-body{background:#f5f8fc;color:var(--text)} .sidebar{background:linear-gradient(180deg,var(--navy),#0b2d5c)!important;color:#fff} .sidebar a,.sidebar button{color:#dbeafe!important}.sidebar .active{background:rgba(255,255,255,.13)!important;color:#fff!important;border-left:3px solid #60a5fa}.topbar,.card,.modal,.hero{background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(7,27,58,.07)} .hero{border-left:4px solid var(--blue)} .btn{background:var(--blue)!important;color:#fff!important;border:none;border-radius:10px;box-shadow:0 5px 12px rgba(23,105,210,.18)} .btn.secondary{background:#e8f0fb!important;color:var(--navy)!important;box-shadow:none}.card-head,.toolbar{border-color:var(--line)} table{border-collapse:separate;border-spacing:0;width:100%;overflow:hidden;border:1px solid var(--line);border-radius:12px} th{background:#eef4fb!important;color:#183252!important;font-weight:700} td,th{padding:12px 14px;border-bottom:1px solid var(--line)} tr:last-child td{border-bottom:0} tr:hover td{background:#f8fbff}.notice{border-radius:10px}.badge,.status{border-radius:999px}.page{max-width:1500px;margin:auto}.grid,.stats{gap:18px}.field input,.field select,.field textarea{border:1px solid #cbd8e8;border-radius:9px;background:#fff}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,105,210,.12);outline:0}.mobile-only{display:none}@media(max-width:800px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.mobile-only{display:block}.page{padding:12px}.hero{padding:18px}.toolbar{display:grid;grid-template-columns:1fr;gap:10px}table{min-width:760px}.table-wrap{overflow-x:auto}.card{border-radius:14px}.stats,.grid{grid-template-columns:1fr!important}}
-</style>
-<style id="accessug-register-premium">
-.auth-mode-switch{
-    position:absolute;
-    top:28px;
-    right:30px;
-    z-index:12;
-    display:flex;
-    align-items:center;
-    min-width:205px;
-    height:48px;
-    padding:4px;
-    border:1px solid rgba(210,220,234,.95);
-    border-radius:999px;
-    background:rgba(255,255,255,.86);
-    box-shadow:0 10px 28px rgba(8,30,66,.10);
-    backdrop-filter:blur(16px);
-    overflow:hidden;
-}
-.auth-mode{
-    flex:1;
-    height:40px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-decoration:none;
-    color:#41618e;
-    font-size:14px;
-    font-weight:800;
-    letter-spacing:-.15px;
-    border-radius:999px;
-    transition:all .22s ease;
-}
-.auth-mode.active{
-    color:#fff;
-    background:linear-gradient(135deg,#061a3b,#0b3d82);
-    box-shadow:0 7px 18px rgba(6,26,59,.20);
-}
-.auth-mode:not(.active):hover{
-    color:#123665;
-    background:#edf3fb;
-}
-.auth-mode-switch::after{
-    content:"";
-    position:absolute;
-    left:50%;
-    top:10px;
-    width:2px;
-    height:28px;
-    background:linear-gradient(to bottom,transparent,#d7e0ec,transparent);
-    opacity:.7;
-    pointer-events:none;
-}
-@media(max-width:1050px){
-    .auth-mode-switch{top:22px;right:24px}
-}
-@media(max-width:600px){
-    .auth-mode-switch{
-        position:relative;
-        top:auto;
-        right:auto;
-        width:min(245px,calc(100% - 32px));
-        margin:0 auto 18px;
-        min-width:0;
-    }
-    .login-panel{
-        flex-direction:column;
-        padding-top:24px;
-    }
-    .login-wrapper{width:100%}
-}
-</style>
-
-<style id="accessug-developer-credit">
-.accessug-developer-credit{display:none!important;
-    color:#0b3d82 !important;
-    font-weight:800;
-    letter-spacing:.1px;
-}
-</style>
-
-
-<style id="accessug-developer-credit-style">
-.accessug-developer-credit{display:none!important;
-    margin-top:14px;
-    padding:2px 0 0;
-    text-align:center;
-    color:#0b3d82 !important;
-    font-size:12px;
-    line-height:1.5;
-    font-weight:800;
-    letter-spacing:.1px;
-}
-</style>
-<style>.creator-credit{display:block;text-align:center;margin-top:12px;font-size:11px;color:#66758b}.creator-credit a{color:#174ea6;font-weight:800;text-decoration:none}.creator-credit a:hover{text-decoration:underline}</style>
+  </style>
 </head>
-
 <body>
+  <div id="appShell" class="app-shell">
+    <div class="phone-frame">
+      <!-- Install App Banner (auto-hides when installed/standalone) -->
+      <div id="installBar" class="install-bar hidden">
+        <div class="install-bar-text" id="installBarText">
+          <strong>Install Proca App</strong> — Add to home screen or desktop for full-screen mode.
+        </div>
+        <button id="installBtn" type="button" class="install-btn">Install App</button>
+      </div>
 
-<div class="site-background">
+      <!-- SCREEN 1: ENROLLMENT -->
+      <div id="screenEnroll" class="center-screen hidden">
+        <div class="auth-card">
+          <div class="crest-box" onclick="handleCrestTap()">
+            <svg width="96" height="96" viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="shieldG1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2563EB"/>
+                  <stop offset="100%" stop-color="#0F2A6B"/>
+                </linearGradient>
+              </defs>
+              <path d="M18 32 Q6 42 14 58 Q26 52 28 42 Z" fill="#64748B" opacity="0.65"/>
+              <path d="M102 32 Q114 42 106 58 Q94 52 92 42 Z" fill="#64748B" opacity="0.65"/>
+              <path d="M60 12 L94 25 V58 C94 82 78 98 60 108 C42 98 26 82 26 58 V25 Z" fill="url(#shieldG1)" stroke="#FBBF24" stroke-width="3.5"/>
+              <path d="M40 58 Q50 53 60 58 Q70 53 80 58 V74 Q70 69 60 74 Q50 69 40 74 Z" fill="#F8FAFC"/>
+              <rect x="57.5" y="42" width="5" height="34" rx="2" fill="#FBBF24"/>
+              <path d="M60 24 C67 32 67 42 60 46 C53 42 53 32 60 24 Z" fill="#FBBF24"/>
+            </svg>
+            <div class="crest-badge-pill">PROCA MDM</div>
+          </div>
 
-    <div class="portal-shell">
+          <h1 class="auth-title">Device Enrollment</h1>
+          <p class="auth-sub">Enter the enrollment token from your PROCA Admin Dashboard</p>
 
-        <!-- =====================================================
-             LEFT / WELCOME
-        ====================================================== -->
+          <div class="input-wrap" style="width:100%">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            <input id="enrollTokenInput" type="text" placeholder="proca_enr_..." autocomplete="off" />
+          </div>
 
-        <section class="welcome-panel">
+          <div class="input-wrap" style="width:100%">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <input id="enrollLabelInput" type="text" value="Lab 02 - Student Device" placeholder="Device Label (e.g. Lab 02 - 01)" />
+          </div>
 
-            <div class="welcome-curve"></div>
+          <div id="enrollError" class="error-msg hidden"></div>
 
-            <div class="welcome-content">
+          <button id="enrollSubmitBtn" type="button" class="btn-primary blue">Enroll Device</button>
+          <button id="demoEnrollBtn" type="button" class="btn-ghost" style="width:100%">Preview Demo School (Test UI First)</button>
+        </div>
 
-                <a href="#" class="brand" aria-label="ACCESS UG SCH">
-                    <div class="brand-mark">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M4 9.5 12 5l8 4.5-8 4.5-8-4.5Z"></path>
-                            <path d="M7 12.2V17l5 2.7 5-2.7v-4.8"></path>
-                            <path d="M20 10v5"></path>
-                            <path d="M10 15.7h4"></path>
-                        </svg>
-                    </div>
+        <div class="status-strip">
+          HTML Student PWA • Connects live to PROCA Supabase
+        </div>
+      </div>
 
-                    <div>
-                        <div class="brand-name">ACCESS UG SCH</div>
-                        <div class="brand-tagline">Access. Choose. Succeed.</div>
-                    </div>
-                </a>
+      <!-- SCREEN 2: STUDENT LOGIN -->
+      <div id="screenLogin" class="center-screen hidden">
+        <div class="watermark-crest">
+          <svg width="260" height="260" viewBox="0 0 120 120">
+            <path d="M60 12 L94 25 V58 C94 82 78 98 60 108 C42 98 26 82 26 58 V25 Z" fill="#93C5FD" stroke="#FBBF24" stroke-width="3"/>
+          </svg>
+        </div>
 
+        <div class="auth-card">
+          <div class="crest-box" onclick="handleCrestTap()" title="Tap 5 times for Admin Diagnostics">
+            <svg width="112" height="112" viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="shieldG2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2563EB"/>
+                  <stop offset="100%" stop-color="#0F2A6B"/>
+                </linearGradient>
+              </defs>
+              <path d="M12 30 Q2 44 12 64 Q26 56 28 42 Z" fill="#94A3B8" opacity="0.75"/>
+              <path d="M108 30 Q118 44 108 64 Q94 56 92 42 Z" fill="#94A3B8" opacity="0.75"/>
+              <path d="M60 12 L94 25 V58 C94 82 78 98 60 108 C42 98 26 82 26 58 V25 Z" fill="url(#shieldG2)" stroke="#FBBF24" stroke-width="3.5"/>
+              <path d="M40 58 Q50 53 60 58 Q70 53 80 58 V74 Q70 69 60 74 Q50 69 40 74 Z" fill="#F8FAFC"/>
+              <rect x="57.5" y="42" width="5" height="34" rx="2" fill="#FBBF24"/>
+              <path d="M60 24 C67 32 67 42 60 46 C53 42 53 32 60 24 Z" fill="#FBBF24"/>
+            </svg>
+            <div id="loginSchoolBadge" class="crest-badge-pill">Archbishop SS</div>
+          </div>
 
-                <div class="welcome-copy">
-                    <div class="eyebrow-line"></div>
+          <h1 id="loginWelcomeTitle" class="auth-title">Welcome to Archbishop SS</h1>
+          <p id="loginTagline" class="auth-sub">Managed by Proca</p>
 
-                    <h1>Welcome Back!</h1>
+          <div class="input-wrap" style="width:100%">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <input id="loginEmailInput" type="email" placeholder="Email / Student ID" autocomplete="username" />
+          </div>
 
-                    <p>
-                        Sign in to access the ACCESS UG platform and
-                        manage your school experience efficiently.
-                    </p>
-                </div>
+          <div class="input-wrap" style="width:100%">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input id="loginPassInput" type="password" placeholder="Password" autocomplete="current-password" />
+            <button id="togglePassBtn" type="button" style="background:none;border:none;cursor:pointer;color:#475569;padding:4px" aria-label="Toggle password">👁</button>
+          </div>
 
+          <div id="loginError" class="error-msg hidden"></div>
 
-                <div class="features">
+          <button id="loginSubmitBtn" type="button" class="btn-primary">Log In</button>
+          <button id="openOfflinePinBtn" type="button" class="link-btn">Offline Student PIN Login</button>
+        </div>
 
-                    <div class="feature">
+        <div id="loginFooterStrip" class="status-strip">
+          Device Enrolled • Lab 02 • Policy v1
+        </div>
+      </div>
 
-                        <div class="feature-icon">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M12 3 20 6v6c0 5-3.3 8-8 9-4.7-1-8-4-8-9V6l8-3Z"></path>
-                                <path d="m8.5 12 2.2 2.2 4.8-5"></path>
-                            </svg>
-                        </div>
+      <!-- SCREEN 3: LAUNCHER HOME -->
+      <div id="screenHome" class="launcher-wrap hidden">
+        <div class="top-pill-row">
+          <div id="homeConnPill" class="conn-pill">● Connected</div>
+        </div>
 
-                        <div>
-                            <h3>Secure Access</h3>
-                            <p>Your data is protected with enterprise-grade security.</p>
-                        </div>
-
-                    </div>
-
-
-                    <div class="feature">
-
-                        <div class="feature-icon">
-                            <svg viewBox="0 0 24 24">
-                                <circle cx="9" cy="8" r="3"></circle>
-                                <circle cx="17" cy="9" r="2.5"></circle>
-                                <path d="M3.5 19c.7-3.3 2.5-5 5.5-5s4.8 1.7 5.5 5"></path>
-                                <path d="M14 14.7c2.7-.2 4.5 1.2 5.2 4.3"></path>
-                            </svg>
-                        </div>
-
-                        <div>
-                            <h3>Admin Control</h3>
-                            <p>Manage schools, users and platform information.</p>
-                        </div>
-
-                    </div>
-
-
-                    <div class="feature">
-
-                        <div class="feature-icon">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M4 19V5"></path>
-                                <path d="M4 19h17"></path>
-                                <path d="m7 15 4-4 3 2 5-6"></path>
-                            </svg>
-                        </div>
-
-                        <div>
-                            <h3>Real-time Insights</h3>
-                            <p>Monitor important education data at a glance.</p>
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div class="help-box">
-
-                    <div class="help-icon">
-                        <svg viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="9"></circle>
-                            <path d="M9.5 9a2.6 2.6 0 1 1 4.6 1.7c-.8.9-2.1 1.2-2.1 2.8"></path>
-                            <path d="M12 17h.01"></path>
-                        </svg>
-                    </div>
-
-                    <div>
-                        <div class="help-title">Need help?</div>
-                        <div class="help-text">
-                            Contact our support team at
-                            <a href="mailto:jkaliisa256@outlook.com">
-                                jkaliisa256@outlook.com
-                            </a>
-                        </div>
-                    </div>
-
-                </div>
-
+        <div class="welcome-row">
+          <div class="welcome-left" onclick="handleCrestTap()">
+            <svg width="42" height="42" viewBox="0 0 120 120" style="flex-shrink:0;cursor:pointer">
+              <path d="M60 12 L94 25 V58 C94 82 78 98 60 108 C42 98 26 82 26 58 V25 Z" fill="#1D63ED" stroke="#FBBF24" stroke-width="4"/>
+              <path d="M60 26 C66 33 66 42 60 46 C54 42 54 33 60 26 Z" fill="#FBBF24"/>
+              <path d="M42 60 Q51 55 60 60 Q69 55 78 60 V74 Q69 69 60 74 Q51 69 42 74 Z" fill="#FFFFFF"/>
+            </svg>
+            <div style="min-width:0">
+              <div id="homeWelcomeName" class="welcome-name">Welcome back, Student!</div>
+              <div id="homeSchoolTag" class="welcome-tag">Archbishop SS • Managed by Proca</div>
             </div>
+          </div>
+          <button id="homeTopLogoutBtn" type="button" class="icon-sq-btn" title="Sign Out & Wipe">↪</button>
+        </div>
 
-        </section>
-
-
-        <!-- =====================================================
-             RIGHT / LOGIN
-        ====================================================== -->
-
-        <section class="login-panel" id="login">
-
-            <div class="auth-mode-switch" aria-label="Portal access options">
-    <a href="#login" class="auth-mode active" aria-current="page">Login</a>
-    <a href="./register-school.html" class="auth-mode">Register</a>
-</div>
-
-            <div class="login-wrapper">
-
-                <div class="portal-card">
-
-                    <div class="login-header">
-
-                        <div class="login-icon">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <rect x="5" y="10" width="14" height="10" rx="2"></rect>
-                                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
-                                <circle cx="12" cy="15" r="1"></circle>
-                                <path d="M12 16v2"></path>
-                            </svg>
-                        </div>
-
-                        <h2>Portal Login</h2>
-
-                        <p>
-                            Enter your credentials to continue
-                        </p>
-
-                    </div>
-
-
-                    <form id="loginForm">
-
-                        <div class="form-group">
-
-                            <label for="email">
-                                Email Address
-                            </label>
-
-                            <div class="input-box">
-
-                                <input
-                                    id="email"
-                                    type="email"
-                                    placeholder="Enter your email"
-                                    autocomplete="email"
-                                    required
-                                >
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label for="password">
-                                Password
-                            </label>
-
-                            <div class="input-box">
-
-                                <input
-                                    id="password"
-                                    type="password"
-                                    placeholder="Enter your password"
-                                    autocomplete="current-password"
-                                    required
-                                >
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label for="role">
-                                Role
-                            </label>
-
-                            <div class="input-box">
-
-                                <select id="role" required>
-
-                                    <option value="student">
-                                        Student
-                                    </option>
-
-                                    <option value="teacher">
-                                        Teacher
-                                    </option>
-
-                                    <option value="school">
-                                        School
-                                    </option>
-
-                                    <option value="parent">
-                                        Parent
-                                    </option>
-
-                                    <option value="administrator">
-                                        Administrator
-                                    </option>
-
-                                </select>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="login-options">
-
-                            <label class="remember">
-                                <input type="checkbox" id="rememberMe">
-                                <span>Remember me</span>
-                            </label>
-
-                            <a href="https://jovankaliisa.github.io/archbishopkiwanukass/" class="forgot-link">Forgot password?</a>
-
-                        </div>
-
-
-                        <button
-                            type="submit"
-                            class="login-button"
-                            id="loginButton"
-                        >
-                            Login to Portal
-                        </button>
-                        <div class="accessug-developer-credit">Your information is protected through secure authentication.</div>
-
-                        
-
-                    </form>
-
-
-                    <div class="login-note">
-                        <span class="security-inline"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>Your information is protected through secure authentication by <a href="https://jovankaliisa.github.io/archbishopkiwanukass/" target="_blank" rel="noopener noreferrer">Jovan Kaliisa</a>.</span>
-                    </div>
-
-                </div>
-
+        <!-- WIDGETS -->
+        <div class="widgets-row">
+          <div class="widget-card" onclick="launchApp('com.microsoft.skydrive', 'OneDrive', 'https://onedrive.live.com')">
+            <div class="ring-wrap">
+              <svg class="ring-svg" width="96" height="96" viewBox="0 0 96 96">
+                <circle cx="48" cy="48" r="40" stroke="#334155" stroke-width="7" fill="none"/>
+                <circle cx="48" cy="48" r="40" stroke="#2563EB" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="0"/>
+              </svg>
+              <div style="font-size:20px">☁️</div>
+              <div style="font-size:12px;font-weight:800">OneDrive</div>
+              <div style="font-size:9.5px;color:#CBD5E1">Synced • 100%</div>
             </div>
+          </div>
 
-        </section>
+          <div class="widget-card" onclick="handleCrestTap()">
+            <div id="widgetClock" class="clock-big">10:09</div>
+            <div id="widgetDate" class="clock-date">Mon, Oct 23</div>
+            <div id="widgetSchool" class="clock-school">Archbishop SS</div>
+            <div class="clock-note">Have a productive class!</div>
+          </div>
+        </div>
 
+        <!-- SEARCH BAR -->
+        <div class="search-bar">
+          <div class="search-badge">P</div>
+          <input id="homeSearchInput" type="search" placeholder="Search approved apps & OneDrive files..." />
+          <button id="homeSearchGo" type="button" class="search-go">Go</button>
+        </div>
+
+        <!-- ACTIVE CLASS BAR -->
+        <div class="active-class-bar">
+          <span class="search-badge" style="width:20px;height:20px;font-size:10.5px">P</span>
+          <span id="activeClassText">Active Class: S.4 Physics • Teacher: Mr. Okello</span>
+          <span class="dot-online"></span>
+          <span style="color:#86EFAC;font-weight:700">online</span>
+        </div>
+
+        <div id="blockedAlert" class="error-msg hidden"></div>
+
+        <!-- 3x3 APP GRID -->
+        <div id="appGrid" class="app-grid"></div>
+
+        <!-- BOTTOM DOCK -->
+        <div class="dock">
+          <button class="dock-item" style="background:#16A34A" onclick="launchApp('com.android.chrome', 'Chrome', 'https://www.google.com')" title="Chrome">🌐</button>
+          <button class="dock-item" style="background:#1D4ED8" onclick="launchApp('com.microsoft.office.word', 'Microsoft Word', 'https://www.office.com/launch/word')" title="Word">W</button>
+          <button class="dock-item" style="background:#4F46E5" onclick="launchApp('com.microsoft.teams', 'Teams', 'https://teams.microsoft.com')" title="Teams">T</button>
+          <button class="dock-item" style="background:#0369A1" onclick="launchApp('com.microsoft.skydrive', 'OneDrive', 'https://onedrive.live.com')" title="OneDrive">☁️</button>
+          <div class="dock-divider"></div>
+          <button id="dockWipeBtn" type="button" class="wipe-btn">
+            <span>↪</span>
+            <span>Sign Out<br/>&amp; Wipe</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- SCREEN 4: REMOTE LOCK -->
+      <div id="screenLocked" class="center-screen hidden" style="justify-content:center">
+        <div class="auth-card">
+          <div style="font-size:52px">🔒</div>
+          <h1 id="lockTitle" class="auth-title">Device Locked by School Admin</h1>
+          <p class="auth-sub">Wait for remote unlock or enter Master Admin PIN.</p>
+          <div class="input-wrap" style="width:100%">
+            <input id="lockPinInput" type="password" placeholder="Master Admin PIN" />
+          </div>
+          <div id="lockError" class="error-msg hidden"></div>
+          <button id="unlockBtn" type="button" class="btn-primary blue">Unlock with Admin PIN</button>
+        </div>
+      </div>
     </div>
+  </div>
 
-</div>
+  <!-- Offline Student PIN Modal -->
+  <div id="offlinePinModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin:0 0 12px;font-size:17px">Offline Student PIN Login</h3>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="input-wrap"><input id="offEmailInput" type="text" placeholder="Student Email / ID" /></div>
+        <div class="input-wrap"><input id="offPinInput" type="password" placeholder="6-Digit Offline PIN" /></div>
+        <div style="display:flex;gap:8px;margin-top:6px">
+          <button id="offCancelBtn" type="button" class="btn-ghost" style="flex:1">Cancel</button>
+          <button id="offSubmitBtn" type="button" class="btn-primary blue" style="flex:1;height:42px;font-size:14px">Sign In</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    <!-- =====================================================
-         SUPABASE LIBRARY
-    ===================================================== -->
+  <!-- Admin Diagnostics / Chrome Policy Modal -->
+  <div id="adminDiagModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin:0 0 6px;font-size:17px">PROCA Admin Diagnostics</h3>
+      <p id="diagSummary" style="margin:0 0 8px;font-size:12.5px;color:#94A3B8"></p>
+      <div style="font-size:12px;font-weight:700">Recent Chrome &amp; App Traces:</div>
+      <div id="diagTraces" class="trace-list">No traces recorded yet.</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button id="diagSyncBtn" type="button" class="btn-primary blue" style="height:40px;font-size:13.5px">Sync Policies &amp; Traces Now</button>
+        <button id="diagResetBtn" type="button" class="btn-ghost" style="color:#FCA5A5;border-color:rgba(248,113,113,0.4)">Reset / Re-Enroll Device</button>
+        <button id="diagCloseBtn" type="button" class="btn-ghost">Close</button>
+      </div>
+    </div>
+  </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- iOS Install Guide Modal -->
+  <div id="iosGuideModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin:0 0 10px;font-size:17px">Install Proca App</h3>
+      <p style="font-size:13px;color:#CBD5E1;line-height:1.5;margin:0 0 14px">
+        1. In Safari or Chrome menu (<strong>⋮</strong> or <strong>Share</strong>), tap <strong>Add to Home Screen</strong> or <strong>Install app</strong>.<br/>
+        2. Confirm to add <strong>Proca MDM</strong> directly to your phone or desktop.
+      </p>
+      <button type="button" class="btn-primary blue" style="height:42px" onclick="document.getElementById('iosGuideModal').classList.add('hidden')">Got it</button>
+    </div>
+  </div>
 
+  <div id="offlineToast" class="offline-toast hidden">Offline Mode — Cached policy active</div>
 
-    <!-- =====================================================
-         SUPABASE + LOGIN
-    ===================================================== -->
+  <script>
+    const SUPABASE_URL = 'https://lidditmzydhtdkjjdhxz.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_Zt4_xJLW0bu6NDFCPqOeNQ_O7pp87KI';
+    const STORAGE_KEY = 'proca_pwa_state_v1';
 
-    
-<script>
-const SUPABASE_URL = "https://iotmozwesvmieqvsonov.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_4dKiWSMcl6wCe5Nn6m0mcQ_Vi8HiSZZ";
+    const DEFAULT_APPS = [
+      { pkg: 'com.android.chrome', label: 'Google Chrome', badge: '🌐', color: '#16A34A', url: 'https://www.google.com' },
+      { pkg: 'com.microsoft.office.word', label: 'Microsoft Word', badge: 'W', color: '#1D4ED8', url: 'https://www.office.com/launch/word' },
+      { pkg: 'com.microsoft.office.excel', label: 'Microsoft Excel', badge: 'X', color: '#15803D', url: 'https://www.office.com/launch/excel' },
+      { pkg: 'com.microsoft.office.powerpoint', label: 'PowerPoint', badge: 'P', color: '#EA580C', url: 'https://www.office.com/launch/powerpoint' },
+      { pkg: 'com.microsoft.office.onenote', label: 'OneNote', badge: 'N', color: '#7E22CE', url: 'https://www.onenote.com' },
+      { pkg: 'com.microsoft.office.outlook', label: 'Outlook', badge: 'O', color: '#0284C7', url: 'https://outlook.office.com' },
+      { pkg: 'com.google.android.apps.docs', label: 'Google Drive', badge: '▲', color: '#0EA5E9', url: 'https://drive.google.com' },
+      { pkg: 'us.zoom.videomeetings', label: 'Zoom', badge: '📹', color: '#2563EB', url: 'https://zoom.us/join' },
+      { pkg: 'com.google.android.calculator', label: 'Calculator', badge: '🧮', color: '#334155', url: 'https://www.desmos.com/scientific' },
+      { pkg: 'com.microsoft.teams', label: 'Teams', badge: 'T', color: '#4F46E5', url: 'https://teams.microsoft.com' },
+      { pkg: 'com.microsoft.skydrive', label: 'OneDrive', badge: '☁️', color: '#0369A1', url: 'https://onedrive.live.com' },
+      { pkg: 'org.khanacademy.android', label: 'Khan Academy', badge: '🎓', color: '#0F766E', url: 'https://www.khanacademy.org' }
+    ];
 
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY,
-    {
-        auth: {
-            persistSession: true,
-            autoRefreshToken: true,
-            detectSessionInUrl: true
-        }
+    function defaultState() {
+      return {
+        enrolled: false,
+        demoMode: false,
+        deviceId: '',
+        deviceSecret: '',
+        deviceLabel: 'Student Device',
+        labName: 'Lab 02',
+        locked: false,
+        masterPin: '123456',
+        branding: {
+          schoolId: '',
+          schoolName: 'Archbishop SS',
+          welcomeTitle: 'Welcome to Archbishop SS',
+          tagline: 'Managed by Proca'
+        },
+        policy: {
+          version: 1,
+          mode: 'allowlist',
+          allowedPackages: DEFAULT_APPS.map((a) => a.pkg),
+          blockedPackages: ['com.zhiliaoapp.musically', 'com.instagram.android', 'com.facebook.katana'],
+          chromeBlocklist: ['facebook.com', 'tiktok.com', 'instagram.com', 'snapchat.com'],
+          chromeAllowlist: [],
+          chromeHomepage: 'https://www.google.com'
+        },
+        session: null,
+        traces: []
+      };
     }
-);
 
-const loginForm = document.getElementById("loginForm");
-const loginButton = document.getElementById("loginButton");
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return Object.assign(defaultState(), JSON.parse(raw));
+      } catch {
+        return defaultState();
+      }
+    }
 
-if (loginForm && loginButton) {
-    loginForm.addEventListener("submit", async function(event) {
-        event.preventDefault();
+    let state = loadState();
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
 
-        const email = document.getElementById("email").value.trim();
-        const password = document.getElementById("password").value;
-        const selectedRole =
-            document.getElementById("role").value.trim().toLowerCase();
+    function nowStamp() {
+      return new Date().toLocaleTimeString([], { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
 
-        if (!email || !password) {
-            alert("Please enter your email and password.");
-            return;
-        }
+    function addTrace(entry) {
+      state.traces = [ `${nowStamp()} ${entry}`, ...(state.traces || []) ].slice(0, 40);
+      saveState();
+    }
 
-        loginButton.disabled = true;
-        loginButton.textContent = "Signing in...";
+    function render() {
+      const shell = document.getElementById('appShell');
+      const sEnroll = document.getElementById('screenEnroll');
+      const sLogin = document.getElementById('screenLogin');
+      const sHome = document.getElementById('screenHome');
+      const sLock = document.getElementById('screenLocked');
 
-        try {
-            /*
-             * STEP 1 — Authenticate with Supabase Auth.
-             */
-            const { data: authData, error: authError } =
-                await supabaseClient.auth.signInWithPassword({
-                    email,
-                    password
-                });
+      [sEnroll, sLogin, sHome, sLock].forEach((el) => el.classList.add('hidden'));
+      shell.classList.remove('launcher-bg');
 
-            if (authError) {
-                throw new Error(authError.message);
-            }
+      if (!state.enrolled) {
+        sEnroll.classList.remove('hidden');
+        return;
+      }
 
-            if (!authData?.user || !authData?.session) {
-                throw new Error(
-                    "Login succeeded, but no active session was created."
-                );
-            }
+      if (state.locked) {
+        sLock.classList.remove('hidden');
+        document.getElementById('lockTitle').textContent = `Device Locked by ${state.branding.schoolName} Admin`;
+        return;
+      }
 
-            const user = authData.user;
-            const authenticatedEmail =
-                String(user.email || email).trim().toLowerCase();
+      if (!state.session) {
+        sLogin.classList.remove('hidden');
+        document.getElementById('loginSchoolBadge').textContent = state.branding.schoolName;
+        document.getElementById('loginWelcomeTitle').textContent = state.branding.welcomeTitle;
+        document.getElementById('loginTagline').textContent = state.branding.tagline;
+        document.getElementById('loginFooterStrip').textContent =
+          `Device Enrolled • ${state.labName} • Policy v${state.policy.version}${state.demoMode ? ' (Preview)' : ''}`;
+        return;
+      }
 
-            /*
-             * =========================================================
-             * AUTOMATIC ACCOUNT DETECTION
-             * =========================================================
-             * The role selector may be left on Automatic. We identify the
-             * authenticated account by email against the existing ACCESS UG
-             * tables, then route to the correct dashboard.
-             */
-            let detectedRole = selectedRole;
-            if (detectedRole === "auto") {
-                const schoolCheck = await supabaseClient
-                    .from("schools")
-                    .select("id,name,email,status")
-                    .ilike("email", authenticatedEmail)
-                    .maybeSingle();
-                if (schoolCheck.error) throw new Error("Account detection failed: " + schoolCheck.error.message);
-                if (schoolCheck.data) detectedRole = "school";
+      // Launcher Home
+      shell.classList.add('launcher-bg');
+      sHome.classList.remove('hidden');
 
-                if (detectedRole === "auto") {
-                    const teacherCheck = await supabaseClient
-                        .from("teachers")
-                        .select("id,status")
-                        .ilike("email", authenticatedEmail)
-                        .maybeSingle();
-                    if (teacherCheck.error) throw new Error("Account detection failed: " + teacherCheck.error.message);
-                    if (teacherCheck.data) detectedRole = "teacher";
-                }
+      const online = navigator.onLine;
+      const connPill = document.getElementById('homeConnPill');
+      connPill.textContent = online ? '● Connected' : '● Offline Lease';
+      connPill.classList.toggle('offline', !online);
 
-                if (detectedRole === "auto") {
-                    const studentCheck = await supabaseClient
-                        .from("students")
-                        .select("id")
-                        .ilike("email", authenticatedEmail)
-                        .limit(2);
-                    if (studentCheck.error) throw new Error("Account detection failed: " + studentCheck.error.message);
-                    if ((studentCheck.data || []).length === 1) detectedRole = "student";
-                    else if ((studentCheck.data || []).length > 1) throw new Error("This email is linked to more than one student record.");
-                }
+      document.getElementById('homeWelcomeName').textContent = `Welcome back, ${state.session.displayName}!`;
+      document.getElementById('homeSchoolTag').textContent = `${state.branding.schoolName} • ${state.branding.tagline}`;
+      document.getElementById('widgetSchool').textContent = state.branding.schoolName;
+      document.getElementById('activeClassText').textContent =
+        `Active Class: ${state.session.activeClass || 'S.4 Physics'} • Teacher: ${state.session.teacherName || 'Mr. Okello'}`;
 
-                if (detectedRole === "auto") {
-                    const parentCheck = await supabaseClient
-                        .from("students")
-                        .select("id")
-                        .ilike("parent_email", authenticatedEmail)
-                        .limit(2);
+      renderAppGrid();
+    }
 
-                    if (parentCheck.error) {
-                        throw new Error("Account detection failed: " + parentCheck.error.message);
-                    }
+    function renderAppGrid() {
+      const q = (document.getElementById('homeSearchInput').value || '').trim().toLowerCase();
+      const grid = document.getElementById('appGrid');
+      const apps = DEFAULT_APPS.filter((app) => {
+        const permitted = state.policy.mode === 'allowlist'
+          ? (!state.policy.allowedPackages.length || state.policy.allowedPackages.includes(app.pkg))
+          : !state.policy.blockedPackages.includes(app.pkg);
+        const matches = !q || app.label.toLowerCase().includes(q);
+        return permitted && matches;
+      }).slice(0, 9);
 
-                    if ((parentCheck.data || []).length > 0) {
-                        detectedRole = "parent";
-                    }
-                }
+      grid.innerHTML = apps.map((app) => `
+        <button type="button" class="app-tile" onclick="launchApp('${app.pkg}', '${app.label.replace(/'/g, "\\'")}', '${app.url}')">
+          <div class="app-icon-box" style="background:${app.color}">${app.badge}</div>
+          <div class="app-label">${app.label}</div>
+        </button>
+      `).join('');
+    }
 
-                if (detectedRole === "auto") {
-                    const profileCheck = await supabaseClient
-                        .from("profiles")
-                        .select("id,full_name,role")
-                        .eq("id", user.id)
-                        .maybeSingle();
-                    if (profileCheck.error) throw new Error("Account detection failed: " + profileCheck.error.message);
-                    if (profileCheck.data?.role) detectedRole = String(profileCheck.data.role).trim().toLowerCase();
-                }
+    function showBlocked(msg) {
+      const el = document.getElementById('blockedAlert');
+      if (!msg) { el.classList.add('hidden'); return; }
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
 
-                if (detectedRole === "auto") {
-                    await supabaseClient.auth.signOut();
-                    throw new Error("This authenticated email is not registered as an ACCESS UG Admin, School, Teacher, or Student.");
-                }
-            }
+    window.launchApp = function(pkg, label, url) {
+      showBlocked('');
+      if (!urlAllowed(url)) {
+        addTrace(`[BLOCKED_APP_URL] ${url}`);
+        showBlocked(`Blocked by school Chrome policy: ${url}`);
+        return;
+      }
+      addTrace(`[APP_OPEN] ${pkg} (${label})`);
+      sendHeartbeatAndTraces();
+      window.open(url, '_blank', 'noopener');
+    };
 
-            /*
-             * =========================================================
-             * TEACHER LOGIN
-             * =========================================================
-             *
-             * IMPORTANT:
-             * Teachers are authorized by EMAIL because public.teachers
-             * uses email as the teacher-to-authentication match.
-             *
-             * We deliberately DO NOT require a profiles row for teachers.
-             * This fixes the exact error:
-             * "This account has no ACCESS UG profile."
-             */
-            if (detectedRole === "teacher") {
+    function urlAllowed(url) {
+      const lower = (url || '').toLowerCase();
+      const block = state.policy.chromeBlocklist || [];
+      if (block.some((b) => b && lower.includes(b.toLowerCase()))) return false;
+      const allow = state.policy.chromeAllowlist || [];
+      if (allow.length && !allow.some((a) => lower.includes(a.toLowerCase()))) return false;
+      return true;
+    }
 
-                const {
-                    data: teacherRows,
-                    error: teacherError
-                } = await supabaseClient
-                    .from("teachers")
-                    .select("id,email,status,school_id")
-                    .ilike("email", authenticatedEmail)
-                    .limit(20);
+    function searchInChrome(raw) {
+      const q = raw.trim();
+      if (!q) return;
+      showBlocked('');
+      const targetUrl = (q.startsWith('http://') || q.startsWith('https://') || (!q.includes(' ') && q.includes('.')))
+        ? (q.startsWith('http') ? q : `https://${q}`)
+        : `https://www.google.com/search?q=${encodeURIComponent(q)}`;
 
-                if (teacherError) {
-                    console.error("Teacher table lookup failed:", teacherError);
-                    await supabaseClient.auth.signOut();
-                    throw new Error("Teacher verification failed: " + teacherError.message);
-                }
+      if (!urlAllowed(targetUrl)) {
+        addTrace(`[BLOCKED_SEARCH] ${targetUrl}`);
+        showBlocked(`Blocked by school Chrome policy: ${targetUrl}`);
+        sendHeartbeatAndTraces();
+        return;
+      }
+      addTrace(`[CHROME_OPEN] ${targetUrl}`);
+      sendHeartbeatAndTraces();
+      window.open(targetUrl, '_blank', 'noopener');
+    }
 
-                const activeTeachers = (teacherRows || []).filter(t =>
-                    !t.status || String(t.status).trim().toLowerCase() === "active"
-                );
-                const teacher = activeTeachers[0] || (teacherRows || [])[0] || null;
+    async function enrollDevice() {
+      const token = document.getElementById('enrollTokenInput').value.trim();
+      const label = document.getElementById('enrollLabelInput').value.trim() || 'Student Browser Device';
+      const errEl = document.getElementById('enrollError');
+      errEl.classList.add('hidden');
+      if (!token) {
+        errEl.textContent = 'Enter your school enrollment token first.';
+        errEl.classList.remove('hidden');
+        return;
+      }
 
-                if (!teacher) {
-                    await supabaseClient.auth.signOut();
+      const btn = document.getElementById('enrollSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Enrolling Device...';
 
-                    throw new Error(
-                        "This email is not registered in the ACCESS UG Teachers table."
-                    );
-                }
+      try {
+        const res = await fetch(`${SUPABASE_URL}/functions/v1/enroll-device`, {
+          method: 'POST',
+          headers: { 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            enrollment_token: token,
+            label,
+            model: navigator.userAgent.slice(0, 80),
+            os_version: 'Chrome Web PWA',
+            hardware_id: state.deviceId || ('pwa-' + Math.random().toString(36).slice(2, 10))
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || data.message || `HTTP ${res.status}`);
 
-                if (
-                    teacher.status &&
-                    String(teacher.status).trim().toLowerCase() !== "active"
-                ) {
-                    await supabaseClient.auth.signOut();
+        const dev = data.device || data;
+        state.enrolled = true;
+        state.demoMode = false;
+        state.deviceId = dev.id || data.device_id || '';
+        state.deviceSecret = data.device_secret || dev.secret || '';
+        state.deviceLabel = label;
+        state.labName = data.lab_name || 'Lab 02';
+        state.branding.schoolId = dev.school_id || data.school_id || '';
+        saveState();
+        await fetchBrandingAndPolicy();
+        render();
+      } catch (e) {
+        errEl.textContent = e.message || 'Enrollment failed.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Enroll Device';
+      }
+    }
 
-                    throw new Error(
-                        "This teacher account is not active. " +
-                        "Please contact the administrator."
-                    );
-                }
+    async function fetchBrandingAndPolicy() {
+      const schoolId = state.branding.schoolId;
+      if (!schoolId || !navigator.onLine) return;
+      const bearer = (state.session && state.session.accessToken) || SUPABASE_ANON_KEY;
 
-                /*
-                 * Save only non-sensitive routing information.
-                 * The password is never stored.
-                 */
-                localStorage.setItem(
-                    "accessug_selected_role",
-                    "teacher"
-                );
-
-                localStorage.setItem(
-                    "accessug_login_email",
-                    authenticatedEmail
-                );
-
-                sessionStorage.setItem(
-                    "accessug_teacher_email",
-                    authenticatedEmail
-                );
-
-                sessionStorage.setItem(
-                    "accessug_teacher_id",
-                    String(teacher.id)
-                );
-
-                if (
-                    teacher.school_id !== null &&
-                    teacher.school_id !== undefined
-                ) {
-                    sessionStorage.setItem(
-                        "accessug_teacher_school_id",
-                        String(teacher.school_id)
-                    );
-                }
-
-                /*
-                 * Supabase has already persisted the authenticated session.
-                 * Do not append access/refresh tokens to the HTML filename.
-                 */
-                window.location.replace("./teacher-dashboard.html");
-                return;
-            }
-
-            /*
-             * =========================================================
-             * STUDENT LOGIN
-             * =========================================================
-             *
-             * IMPORTANT: Students in the current ACCESS UG database are
-             * identified through students.parent_email. A student does NOT
-             * need a matching row in public.profiles. Therefore the student
-             * lookup MUST happen before the profiles lookup.
-             */
-            if (detectedRole === "student") {
-                // Clear any parent-view state left in this browser before starting a normal student session.
-                localStorage.removeItem("accessug_parent_mode");
-                localStorage.removeItem("accessug_parent_email");
-                localStorage.removeItem("accessug_parent_id");
-                const { data: linkedStudents, error: studentLinkError } =
-                    await supabaseClient
-                        .from("students")
-                        .select("*")
-                        .ilike("email", authenticatedEmail)
-                        .limit(2);
-
-                if (studentLinkError) {
-                    await supabaseClient.auth.signOut();
-                    throw new Error(
-                        "Student access verification failed: " +
-                        studentLinkError.message
-                    );
-                }
-
-                if (!linkedStudents || linkedStudents.length === 0) {
-                    await supabaseClient.auth.signOut();
-                    throw new Error(
-                        "This email has no student access to ACCESS UG. " +
-                        "Make sure this exact email is saved in students.email."
-                    );
-                }
-
-                if (linkedStudents.length > 1) {
-                    await supabaseClient.auth.signOut();
-                    throw new Error(
-                        "This email is linked to more than one student. " +
-                        "Please ask the administrator to keep one student record for this email."
-                    );
-                }
-
-                const student = linkedStudents[0];
-                const studentName =
-                    student.student_name ||
-                    student.full_name ||
-                    [student.first_name, student.last_name]
-                        .filter(Boolean)
-                        .join(" ") ||
-                    "Student";
-
-                localStorage.setItem("accessug_selected_role", "student");
-                localStorage.setItem("accessug_login_email", authenticatedEmail);
-                localStorage.setItem("accessug_student_id", String(student.id));
-                localStorage.setItem("accessug_student_name", studentName);
-                localStorage.setItem("accessug_full_name", studentName);
-
-                if (student.school_id) {
-                    localStorage.setItem(
-                        "accessug_student_school_id",
-                        String(student.school_id)
-                    );
-                }
-
-                if (student.class_level) {
-                    localStorage.setItem(
-                        "accessug_student_class_level",
-                        String(student.class_level)
-                    );
-                }
-
-                window.location.replace("./student-dashboard.html");
-                return;
-            }
-
-            /*
-             * =========================================================
-             * PARENT LOGIN
-             * =========================================================
-             *
-             * A parent is linked to a student through students.parent_email.
-             * Parent login therefore MUST NOT require a profiles row.
-             */
-            if (detectedRole === "parent") {
-                const {
-                    data: linkedStudents,
-                    error: parentError
-                } = await supabaseClient
-                    .from("students")
-                    .select("*")
-                    .ilike("parent_email", authenticatedEmail)
-                    .limit(20);
-
-                if (parentError) {
-                    await supabaseClient.auth.signOut();
-                    throw new Error("Parent access verification failed: " + parentError.message);
-                }
-
-                if (!linkedStudents || linkedStudents.length === 0) {
-                    await supabaseClient.auth.signOut();
-                    throw new Error(
-                        "This parent email is not linked to a student in ACCESS UG. " +
-                        "Ask the school administrator to enter this email in the student's Parent Email field."
-                    );
-                }
-
-                const child = linkedStudents[0];
-                const childName =
-                    child.student_name ||
-                    child.full_name ||
-                    [child.first_name, child.last_name].filter(Boolean).join(" ") ||
-                    "Student";
-
-                localStorage.setItem("accessug_selected_role", "parent");
-                localStorage.setItem("accessug_parent_mode", "true");
-                localStorage.setItem("accessug_parent_email", authenticatedEmail);
-                localStorage.setItem("accessug_login_email", authenticatedEmail);
-                localStorage.setItem("accessug_student_id", String(child.id));
-                localStorage.setItem("accessug_student_name", childName);
-                localStorage.setItem("accessug_full_name", childName);
-
-                if (child.school_id) {
-                    localStorage.setItem("accessug_student_school_id", String(child.school_id));
-                }
-
-                if (child.class_level) {
-                    localStorage.setItem("accessug_student_class_level", String(child.class_level));
-                }
-
-                // Parent opens the same student dashboard, but in read-only parent mode.
-                window.location.replace("./student-dashboard.html");
-                return;
-            }
-
-            /*
-             * =========================================================
-             * SCHOOL LOGIN
-             * =========================================================
-             * School accounts authenticate with Supabase Auth. The school
-             * email is then matched to public.schools.email. The password
-             * is never stored in public.schools.
-             */
-            if (detectedRole === "school") {
-                const { data: school, error: schoolError } =
-                    await supabaseClient
-                        .from("schools")
-                        .select("id,name,email,status")
-                        .ilike("email", authenticatedEmail)
-                        .maybeSingle();
-
-                if (schoolError) {
-                    console.error("School table lookup failed:", schoolError);
-                    await supabaseClient.auth.signOut();
-                    throw new Error(
-                        "School verification failed: " + schoolError.message
-                    );
-                }
-
-                if (!school) {
-                    await supabaseClient.auth.signOut();
-                    throw new Error(
-                        "This email is not registered to a school in ACCESS UG."
-                    );
-                }
-
-                const schoolStatus = String(school.status || "active").trim().toLowerCase();
-                if (["inactive", "disabled", "suspended", "archived"].includes(schoolStatus)) {
-                    await supabaseClient.auth.signOut();
-                    throw new Error("This school account is not active. Please contact ACCESS UG.");
-                }
-
-                localStorage.setItem("accessug_selected_role", "school");
-                localStorage.setItem("accessug_login_email", authenticatedEmail);
-                localStorage.setItem("accessug_school_id", String(school.id));
-                localStorage.setItem("accessug_school_name", school.name || "");
-
-                window.location.replace("./school-dashboard.html");
-                return;
-            }
-
-            /*
-             * =========================================================
-             * ADMINISTRATOR / PARENT LOGIN
-             * =========================================================
-             */
-            const {
-                data: profile,
-                error: profileError
-            } = await supabaseClient
-                .from("profiles")
-                .select("id,full_name,role")
-                .eq("id", user.id)
-                .maybeSingle();
-
-            if (profileError) {
-                await supabaseClient.auth.signOut();
-                throw new Error(
-                    "Could not read your ACCESS UG profile: " +
-                    profileError.message
-                );
-            }
-
-            if (!profile) {
-                await supabaseClient.auth.signOut();
-                throw new Error(
-                    "This account has no ACCESS UG profile."
-                );
-            }
-
-            const databaseRole =
-                String(profile.role || "").trim().toLowerCase();
-
-            if (selectedRole !== "auto" && databaseRole !== selectedRole) {
-                await supabaseClient.auth.signOut();
-
-                throw new Error(
-                    "Access denied. Your account role is '" +
-                    databaseRole +
-                    "', but you selected '" +
-                    selectedRole +
-                    "'."
-                );
-            }
-
-            const dashboards = {
-                administrator: "admin-dashboard.html",
-                student: "student-dashboard.html",
-                parent: "parent-dashboard.html"
+      try {
+        const bRes = await fetch(`${SUPABASE_URL}/rest/v1/school_branding?school_id=eq.${encodeURIComponent(schoolId)}&select=*,schools(name)`, {
+          headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${bearer}` }
+        });
+        if (bRes.ok) {
+          const arr = await bRes.json();
+          if (arr && arr.length) {
+            const b = arr[0];
+            const sName = (b.schools && b.schools.name) || state.branding.schoolName;
+            state.branding = {
+              schoolId,
+              schoolName: sName,
+              welcomeTitle: b.welcome_title || `Welcome to ${sName}`,
+              tagline: b.tagline || 'Managed by Proca'
             };
-
-            const destination = dashboards[databaseRole];
-
-            if (!destination) {
-                await supabaseClient.auth.signOut();
-
-                throw new Error(
-                    "No dashboard is configured for the role: " +
-                    databaseRole
-                );
-            }
-
-            localStorage.setItem(
-                "accessug_selected_role",
-                databaseRole
-            );
-
-            localStorage.setItem(
-                "accessug_login_email",
-                authenticatedEmail
-            );
-
-            localStorage.setItem(
-                "accessug_full_name",
-                profile.full_name || ""
-            );
-
-            /*
-             * The Supabase session is already persisted by the client.
-             * Navigate using a normal relative filename.
-             */
-            window.location.replace("./" + destination);
-            return;
-
-        } catch (error) {
-            console.error("ACCESS UG login error:", error);
-
-            loginButton.disabled = false;
-            loginButton.textContent = "Login to Portal";
-
-            alert(error.message || "Unable to sign in.");
+          }
         }
-    });
-}
-</script>
+      } catch {}
 
+      try {
+        const pRes = await fetch(`${SUPABASE_URL}/rest/v1/app_policies?school_id=eq.${encodeURIComponent(schoolId)}&is_active=eq.true&select=version,mode,signed_payload&order=version.desc&limit=1`, {
+          headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${bearer}` }
+        });
+        if (pRes.ok) {
+          const arr = await pRes.json();
+          if (arr && arr.length) {
+            const row = arr[0];
+            const sp = row.signed_payload || {};
+            const ch = sp.chrome || {};
+            state.policy = {
+              version: row.version || 1,
+              mode: row.mode || 'allowlist',
+              allowedPackages: sp.allowed_packages || DEFAULT_APPS.map((a) => a.pkg),
+              blockedPackages: sp.blocked_packages || [],
+              chromeBlocklist: ch.url_blocklist || [],
+              chromeAllowlist: ch.url_allowlist || [],
+              chromeHomepage: ch.homepage_location || 'https://www.google.com'
+            };
+          }
+        }
+      } catch {}
+
+      saveState();
+      render();
+    }
+
+    async function signInStudent() {
+      const email = document.getElementById('loginEmailInput').value.trim();
+      const password = document.getElementById('loginPassInput').value;
+      const errEl = document.getElementById('loginError');
+      errEl.classList.add('hidden');
+
+      if (!email || !password) {
+        errEl.textContent = 'Enter email / student ID and password.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (state.demoMode && !state.branding.schoolId) {
+        state.session = {
+          userId: 'demo-student',
+          email,
+          displayName: email.split('@')[0] || 'Student',
+          accessToken: '',
+          activeClass: 'S.4 Physics',
+          teacherName: 'Mr. Okello',
+          offlineMode: true
+        };
+        addTrace(`[DEMO_LOGIN] ${email}`);
+        saveState();
+        render();
+        return;
+      }
+
+      const btn = document.getElementById('loginSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Signing In...';
+      try {
+        const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+          method: 'POST',
+          headers: { 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const j = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(j.error_description || j.msg || 'Invalid email or password');
+
+        const accessToken = j.access_token;
+        const userId = j.user.id;
+        const displayName = (j.user.user_metadata && j.user.user_metadata.full_name) || email.split('@')[0];
+
+        if (state.branding.schoolId) {
+          const mRes = await fetch(`${SUPABASE_URL}/rest/v1/memberships?user_id=eq.${encodeURIComponent(userId)}&school_id=eq.${encodeURIComponent(state.branding.schoolId)}&is_active=eq.true&select=id,role`, {
+            headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${accessToken}` }
+          });
+          const mArr = await mRes.json().catch(() => []);
+          if (!mArr.length) throw new Error('Account is not assigned to this school.');
+        }
+
+        state.session = {
+          userId,
+          email,
+          displayName,
+          accessToken,
+          activeClass: 'S.4 Physics',
+          teacherName: 'Mr. Okello',
+          offlineMode: false
+        };
+        addTrace(`[LOGIN] ${email}`);
+        saveState();
+        await fetchBrandingAndPolicy();
+        await sendHeartbeatAndTraces();
+        render();
+      } catch (e) {
+        errEl.textContent = e.message || 'Login failed';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Log In';
+      }
+    }
+
+    async function sendHeartbeatAndTraces() {
+      if (!state.deviceId || state.demoMode || !navigator.onLine) return;
+      const bearer = (state.session && state.session.accessToken) || SUPABASE_ANON_KEY;
+      try {
+        const res = await fetch(`${SUPABASE_URL}/functions/v1/device-heartbeat`, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${bearer}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            device_id: state.deviceId,
+            device_secret: state.deviceSecret,
+            school_id: state.branding.schoolId,
+            foreground_package: 'com.proca.mdm.pwa',
+            policy_version: state.policy.version,
+            traces: state.traces || [],
+            user_id: state.session ? state.session.userId : undefined
+          })
+        });
+        if (res.ok) {
+          const j = await res.json().catch(() => ({}));
+          (j.commands || []).forEach((c) => {
+            if (c.command_type === 'LOCK_DEVICE') {
+              state.locked = true;
+              saveState();
+              render();
+            } else if (c.command_type === 'UNLOCK_DEVICE') {
+              state.locked = false;
+              saveState();
+              render();
+            } else if (c.command_type === 'FORCE_LOGOUT') {
+              signOutAndWipe();
+            }
+          });
+        }
+
+        if (state.session && state.session.accessToken && state.traces.length && state.branding.schoolId) {
+          await fetch(`${SUPABASE_URL}/rest/v1/audit_logs`, {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_ANON_KEY,
+              'Authorization': `Bearer ${state.session.accessToken}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              school_id: state.branding.schoolId,
+              action: 'CHROME_APP_TRACE',
+              target_type: 'pwa_device',
+              actor_type: 'student',
+              metadata: {
+                device_id: state.deviceId,
+                student: state.session.email,
+                recent_traces: state.traces.slice(0, 10)
+              }
+            })
+          });
+        }
+      } catch {}
+    }
+
+    function signOutAndWipe() {
+      addTrace(`[LOGOUT_WIPE] ${(state.session && state.session.email) || 'student'}`);
+      state.session = null;
+      saveState();
+      render();
+    }
+
+    // 5-tap crest diagnostics
+    let tapCount = 0;
+    let lastTap = 0;
+    window.handleCrestTap = function() {
+      const now = Date.now();
+      tapCount = (now - lastTap < 1500) ? tapCount + 1 : 1;
+      lastTap = now;
+      if (tapCount >= 5) {
+        tapCount = 0;
+        openDiag();
+      }
+    };
+
+    function openDiag() {
+      document.getElementById('diagSummary').textContent =
+        `School: ${state.branding.schoolName} | Policy v${state.policy.version} | Mode: ${state.demoMode ? 'Preview Demo' : 'Live Enrolled'}`;
+      document.getElementById('diagTraces').textContent =
+        (state.traces && state.traces.length) ? state.traces.join('\n') : 'No Chrome/app traces logged yet.';
+      document.getElementById('adminDiagModal').classList.remove('hidden');
+    }
+
+    // Clock updater
+    function updateClock() {
+      const d = new Date();
+      document.getElementById('widgetClock').textContent = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+      document.getElementById('widgetDate').textContent = d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+    }
+    setInterval(updateClock, 15000);
+    updateClock();
+    setInterval(() => { if (state.enrolled && !state.demoMode) sendHeartbeatAndTraces(); }, 20000);
+
+    // PWA Install Prompt
+    let deferredInstallPrompt = null;
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const installBar = document.getElementById('installBar');
+    const installBtn = document.getElementById('installBtn');
+
+    if (!isStandalone) {
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        installBar.classList.remove('hidden');
+      });
+
+      // Fallback banner for mobile Chrome / iOS if beforeinstallprompt hasn't fired yet
+      if (/android|iphone|ipad|ipod/i.test(navigator.userAgent)) {
+        installBar.classList.remove('hidden');
+      }
+
+      installBtn.addEventListener('click', async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice.outcome === 'accepted') {
+            installBar.classList.add('hidden');
+          }
+          deferredInstallPrompt = null;
+        } else {
+          document.getElementById('iosGuideModal').classList.remove('hidden');
+        }
+      });
+    }
+
+    window.addEventListener('appinstalled', () => {
+      installBar.classList.add('hidden');
+    });
+
+    // Online / Offline indicator
+    function syncOnlineState() {
+      document.getElementById('offlineToast').classList.toggle('hidden', navigator.onLine);
+      if (state.enrolled && state.session) render();
+    }
+    window.addEventListener('online', syncOnlineState);
+    window.addEventListener('offline', syncOnlineState);
+    syncOnlineState();
+
+    // Event bindings
+    document.getElementById('enrollSubmitBtn').onclick = enrollDevice;
+    document.getElementById('demoEnrollBtn').onclick = () => {
+      state.enrolled = true;
+      state.demoMode = true;
+      state.labName = 'Lab 02';
+      saveState();
+      render();
+    };
+    document.getElementById('loginSubmitBtn').onclick = signInStudent;
+    document.getElementById('togglePassBtn').onclick = () => {
+      const inp = document.getElementById('loginPassInput');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    };
+    document.getElementById('openOfflinePinBtn').onclick = () => document.getElementById('offlinePinModal').classList.remove('hidden');
+    document.getElementById('offCancelBtn').onclick = () => document.getElementById('offlinePinModal').classList.add('hidden');
+    document.getElementById('offSubmitBtn').onclick = () => {
+      const id = document.getElementById('offEmailInput').value.trim();
+      const pin = document.getElementById('offPinInput').value.trim();
+      if (!id || pin.length < 4) return;
+      document.getElementById('offlinePinModal').classList.add('hidden');
+      state.session = {
+        userId: 'offline-' + id,
+        email: id,
+        displayName: id.split('@')[0],
+        accessToken: '',
+        activeClass: 'S.4 Physics',
+        teacherName: 'Mr. Okello',
+        offlineMode: true
+      };
+      addTrace(`[OFFLINE_LOGIN] ${id}`);
+      saveState();
+      render();
+    };
+
+    document.getElementById('homeSearchInput').addEventListener('input', renderAppGrid);
+    document.getElementById('homeSearchInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') searchInChrome(e.target.value);
+    });
+    document.getElementById('homeSearchGo').onclick = () => searchInChrome(document.getElementById('homeSearchInput').value);
+    document.getElementById('homeTopLogoutBtn').onclick = signOutAndWipe;
+    document.getElementById('dockWipeBtn').onclick = signOutAndWipe;
+
+    document.getElementById('unlockBtn').onclick = () => {
+      const pin = document.getElementById('lockPinInput').value.trim();
+      if (pin === state.masterPin || pin === '123456') {
+        state.locked = false;
+        document.getElementById('lockError').classList.add('hidden');
+        saveState();
+        render();
+      } else {
+        const el = document.getElementById('lockError');
+        el.textContent = 'Incorrect Master Admin PIN';
+        el.classList.remove('hidden');
+      }
+    };
+
+    document.getElementById('diagCloseBtn').onclick = () => document.getElementById('adminDiagModal').classList.add('hidden');
+    document.getElementById('diagSyncBtn').onclick = async () => {
+      await fetchBrandingAndPolicy();
+      await sendHeartbeatAndTraces();
+      openDiag();
+    };
+    document.getElementById('diagResetBtn').onclick = () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
+      document.getElementById('adminDiagModal').classList.add('hidden');
+      render();
+    };
+
+    // Register Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    render();
+  </script>
 </body>
 </html>
