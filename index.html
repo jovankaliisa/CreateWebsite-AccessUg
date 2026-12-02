@@ -1117,7 +1117,17 @@
           })
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || data.message || `HTTP ${res.status}`);
+        if (!res.ok) {
+          // Supabase Edge Functions return structured errors: { error: { code, message } }.
+          // Never pass the whole object to Error(), which renders as [object Object].
+          const apiError = data && typeof data.error === 'object' ? data.error : null;
+          const apiMessage = (apiError && apiError.message)
+            || (typeof data.error === 'string' ? data.error : '')
+            || data.message
+            || `Enrollment request failed (HTTP ${res.status}).`;
+          const apiCode = apiError && apiError.code ? ` [${apiError.code}]` : '';
+          throw new Error(`${apiMessage}${apiCode}`);
+        }
 
         const dev = data.device || data;
         deviceAccessToken = data.access_token || '';
