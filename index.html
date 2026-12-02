@@ -539,6 +539,36 @@
       margin: 10px 0;
       white-space: pre-wrap;
     }
+
+    /* PROCA premium launcher refresh */
+    body { background:#07142d; }
+    .app-shell.launcher-bg { background: radial-gradient(ellipse at 78% 12%,rgba(40,143,177,.45),transparent 36%), radial-gradient(ellipse at 18% 62%,rgba(83,68,164,.5),transparent 42%), linear-gradient(155deg,#07152f 0%,#102f58 48%,#090f2b 100%); }
+    .phone-frame { max-width:480px; padding: max(18px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom)); }
+    .launcher-wrap { min-height:calc(100dvh - 40px); padding-bottom:18px; gap:15px; }
+    .top-pill-row { justify-content:flex-start; }
+    .conn-pill { box-shadow:0 5px 18px #0003; letter-spacing:.2px; }
+    .welcome-row { padding:8px 2px 3px; }
+    .welcome-name { font-size:17px; }
+    .widgets-row { grid-template-columns:1fr 1fr; }
+    .widget-card { height:138px; background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.07)); border-color:rgba(255,255,255,.2); box-shadow:0 14px 32px #02081735; }
+    .search-bar { height:49px; background:rgba(255,255,255,.94); }
+    .active-class-bar { justify-content:flex-start; flex-wrap:wrap; }
+    .apps-heading { display:flex; align-items:end; justify-content:space-between; gap:8px; padding:7px 2px 0; }
+    .apps-title { font-size:19px; font-weight:850; letter-spacing:-.4px; }
+    .apps-count { color:#cbd5e1; font-size:11px; margin-top:3px; }
+    .apps-swipe { font-size:8px; letter-spacing:1px; color:#a5c9e9; font-weight:800; }
+    .app-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px 11px; flex:0 0 auto; align-content:start; padding:3px 0 18px; }
+    .app-tile { min-height:112px; aspect-ratio:auto; border-radius:19px; background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.09)); border:1px solid rgba(255,255,255,.24); box-shadow:0 9px 24px rgba(0,0,0,.12); gap:0; }
+    .app-icon-box { width:54px; height:54px; border-radius:17px; overflow:hidden; position:relative; padding:10px; }
+    .app-icon-box img { width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 1px 1px #0002); }
+    .app-fallback { display:none; position:absolute; inset:0; place-items:center; color:white; font-size:22px; font-weight:900; }
+    .app-label { font-size:11px; margin-top:9px; font-weight:700; }
+    .dock { position:sticky; bottom:8px; z-index:10; margin-top:auto; background:rgba(218,237,255,.22); box-shadow:0 14px 30px #02081755; }
+    #openOfflinePinBtn { display:none !important; }
+    .empty-apps { grid-column:1/-1; padding:28px 12px; text-align:center; color:#dbeafe; font-size:13px; }
+    @media(min-width:390px) { .app-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+    @media(max-width:350px) { .phone-frame { padding-left:12px; padding-right:12px; } .app-grid { gap:9px; } .app-icon-box { width:48px;height:48px; } }
+
   </style>
 </head>
 <body>
@@ -589,7 +619,7 @@
           <div id="enrollError" class="error-msg hidden"></div>
 
           <button id="enrollSubmitBtn" type="button" class="btn-primary blue">Enroll Device</button>
-          <button id="demoEnrollBtn" type="button" class="btn-ghost" style="width:100%">Preview Demo School (Test UI First)</button>
+          <button id="demoEnrollBtn" type="button" class="btn-ghost" style="width:100%">Why device enrollment is required</button>
         </div>
 
         <div class="status-strip">
@@ -629,7 +659,7 @@
 
           <div class="input-wrap" style="width:100%">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <input id="loginEmailInput" type="email" placeholder="Email / Student ID" autocomplete="username" />
+            <input id="loginEmailInput" type="email" placeholder="School email address" autocomplete="username" />
           </div>
 
           <div class="input-wrap" style="width:100%">
@@ -695,7 +725,7 @@
         <!-- SEARCH BAR -->
         <div class="search-bar">
           <div class="search-badge">P</div>
-          <input id="homeSearchInput" type="search" placeholder="Search approved apps & OneDrive files..." />
+          <input id="homeSearchInput" type="search" placeholder="Search your approved apps..." />
           <button id="homeSearchGo" type="button" class="search-go">Go</button>
         </div>
 
@@ -710,6 +740,7 @@
         <div id="blockedAlert" class="error-msg hidden"></div>
 
         <!-- 3x3 APP GRID -->
+        <div class="apps-heading"><div><div class="apps-title">Your apps</div><div id="appCount" class="apps-count">Approved applications</div></div><span class="apps-swipe">SCROLL TO EXPLORE ↓</span></div>
         <div id="appGrid" class="app-grid"></div>
 
         <!-- BOTTOM DOCK -->
@@ -786,26 +817,33 @@
 
   <div id="offlineToast" class="offline-toast hidden">Offline Mode — Cached policy active</div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
   <script>
     const SUPABASE_URL = 'https://lidditmzydhtdkjjdhxz.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_Zt4_xJLW0bu6NDFCPqOeNQ_O7pp87KI';
-    const STORAGE_KEY = 'proca_pwa_state_v1';
+    const STORAGE_KEY = 'proca_pwa_state_v2';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'proca_student_auth_v1' } });
+    let deviceAccessToken = '';
+    let deviceTokenExpiresAt = 0;
 
     const DEFAULT_APPS = [
-      { pkg: 'com.android.chrome', label: 'Google Chrome', badge: '🌐', color: '#16A34A', url: 'https://www.google.com' },
-      { pkg: 'com.microsoft.office.word', label: 'Microsoft Word', badge: 'W', color: '#1D4ED8', url: 'https://www.office.com/launch/word' },
-      { pkg: 'com.microsoft.office.excel', label: 'Microsoft Excel', badge: 'X', color: '#15803D', url: 'https://www.office.com/launch/excel' },
-      { pkg: 'com.microsoft.office.powerpoint', label: 'PowerPoint', badge: 'P', color: '#EA580C', url: 'https://www.office.com/launch/powerpoint' },
-      { pkg: 'com.microsoft.office.onenote', label: 'OneNote', badge: 'N', color: '#7E22CE', url: 'https://www.onenote.com' },
-      { pkg: 'com.microsoft.office.outlook', label: 'Outlook', badge: 'O', color: '#0284C7', url: 'https://outlook.office.com' },
-      { pkg: 'com.google.android.apps.docs', label: 'Google Drive', badge: '▲', color: '#0EA5E9', url: 'https://drive.google.com' },
-      { pkg: 'us.zoom.videomeetings', label: 'Zoom', badge: '📹', color: '#2563EB', url: 'https://zoom.us/join' },
-      { pkg: 'com.google.android.calculator', label: 'Calculator', badge: '🧮', color: '#334155', url: 'https://www.desmos.com/scientific' },
-      { pkg: 'com.microsoft.teams', label: 'Teams', badge: 'T', color: '#4F46E5', url: 'https://teams.microsoft.com' },
-      { pkg: 'com.microsoft.skydrive', label: 'OneDrive', badge: '☁️', color: '#0369A1', url: 'https://onedrive.live.com' },
-      { pkg: 'org.khanacademy.android', label: 'Khan Academy', badge: '🎓', color: '#0F766E', url: 'https://www.khanacademy.org' }
+      { pkg:'com.android.chrome', label:'Google Chrome', icon:'googlechrome', domain:'google.com', color:'#4285F4', url:'https://www.google.com' },
+      { pkg:'com.microsoft.office.word', label:'Microsoft Word', icon:'microsoftword', domain:'microsoft.com', color:'#185ABD', url:'https://www.office.com/launch/word' },
+      { pkg:'com.microsoft.office.excel', label:'Microsoft Excel', icon:'microsoftexcel', domain:'microsoft.com', color:'#107C41', url:'https://www.office.com/launch/excel' },
+      { pkg:'com.microsoft.office.powerpoint', label:'PowerPoint', icon:'microsoftpowerpoint', domain:'microsoft.com', color:'#D24726', url:'https://www.office.com/launch/powerpoint' },
+      { pkg:'com.microsoft.office.onenote', label:'OneNote', icon:'microsoftonenote', domain:'onenote.com', color:'#7719AA', url:'https://www.onenote.com' },
+      { pkg:'com.microsoft.office.outlook', label:'Outlook', icon:'microsoftoutlook', domain:'outlook.com', color:'#0078D4', url:'https://outlook.office.com' },
+      { pkg:'com.google.android.apps.docs', label:'Google Drive', icon:'googledrive', domain:'drive.google.com', color:'#0F9D58', url:'https://drive.google.com' },
+      { pkg:'us.zoom.videomeetings', label:'Zoom', icon:'zoom', domain:'zoom.us', color:'#2D8CFF', url:'https://zoom.us/join' },
+      { pkg:'com.google.android.calculator', label:'Calculator', icon:'google', domain:'google.com', color:'#64748B', url:'https://www.desmos.com/scientific' },
+      { pkg:'com.microsoft.teams', label:'Microsoft Teams', icon:'microsoftteams', domain:'teams.microsoft.com', color:'#6264A7', url:'https://teams.microsoft.com' },
+      { pkg:'com.microsoft.skydrive', label:'OneDrive', icon:'microsoftonedrive', domain:'onedrive.live.com', color:'#0078D4', url:'https://onedrive.live.com' },
+      { pkg:'org.khanacademy.android', label:'Khan Academy', icon:'khanacademy', domain:'khanacademy.org', color:'#14BF96', url:'https://www.khanacademy.org' },
+      { pkg:'com.google.android.youtube', label:'YouTube', icon:'youtube', domain:'youtube.com', color:'#FF0033', url:'https://www.youtube.com' },
+      { pkg:'com.google.android.gm', label:'Gmail', icon:'gmail', domain:'mail.google.com', color:'#EA4335', url:'https://mail.google.com' },
+      { pkg:'com.google.android.apps.classroom', label:'Google Classroom', icon:'googleclassroom', domain:'classroom.google.com', color:'#0F9D58', url:'https://classroom.google.com' },
+      { pkg:'com.canva.editor', label:'Canva', icon:'canva', domain:'canva.com', color:'#00C4CC', url:'https://www.canva.com' }
     ];
-
     function defaultState() {
       return {
         enrolled: false,
@@ -815,7 +853,7 @@
         deviceLabel: 'Student Device',
         labName: 'Lab 02',
         locked: false,
-        masterPin: '123456',
+        masterPin: '',
         branding: {
           schoolId: '',
           schoolName: 'Archbishop SS',
@@ -840,7 +878,9 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultState();
-        return Object.assign(defaultState(), JSON.parse(raw));
+        const saved = Object.assign(defaultState(), JSON.parse(raw));
+        if (saved.session) delete saved.session.accessToken;
+        return saved;
       } catch {
         return defaultState();
       }
@@ -912,20 +952,23 @@
     function renderAppGrid() {
       const q = (document.getElementById('homeSearchInput').value || '').trim().toLowerCase();
       const grid = document.getElementById('appGrid');
-      const apps = DEFAULT_APPS.filter((app) => {
-        const permitted = state.policy.mode === 'allowlist'
-          ? (!state.policy.allowedPackages.length || state.policy.allowedPackages.includes(app.pkg))
-          : !state.policy.blockedPackages.includes(app.pkg);
-        const matches = !q || app.label.toLowerCase().includes(q);
-        return permitted && matches;
-      }).slice(0, 9);
-
-      grid.innerHTML = apps.map((app) => `
-        <button type="button" class="app-tile" onclick="launchApp('${app.pkg}', '${app.label.replace(/'/g, "\\'")}', '${app.url}')">
-          <div class="app-icon-box" style="background:${app.color}">${app.badge}</div>
-          <div class="app-label">${app.label}</div>
-        </button>
-      `).join('');
+      const policy = state.policy || {};
+      const permittedApps = DEFAULT_APPS.filter((app) => {
+        const allowed = Array.isArray(policy.allowedPackages) ? policy.allowedPackages : [];
+        const blocked = Array.isArray(policy.blockedPackages) ? policy.blockedPackages : [];
+        const permitted = policy.mode === 'allowlist'
+          ? (!allowed.length || allowed.includes(app.pkg))
+          : !blocked.includes(app.pkg);
+        return permitted && (!q || app.label.toLowerCase().includes(q));
+      });
+      grid.innerHTML = permittedApps.map((app) => `
+        <button type="button" class="app-tile" onclick="launchApp('${app.pkg}', '${app.label.replace(/'/g, "\\'")}', '${app.url}')" aria-label="Open ${app.label}">
+          <span class="app-icon-box" style="background:${app.color}"><img src="https://cdn.simpleicons.org/${app.icon}/ffffff" data-favicon="https://www.google.com/s2/favicons?domain=${app.domain}&sz=128" alt="" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src=this.dataset.favicon;}else{this.style.display='none';this.nextElementSibling.style.display='grid';}"><span class="app-fallback">${app.label.slice(0,1)}</span></span>
+          <span class="app-label">${app.label}</span>
+        </button>`).join('');
+      const count = document.getElementById('appCount');
+      if (count) count.textContent = `${permittedApps.length} approved apps`;
+      if (!permittedApps.length) grid.innerHTML = '<div class="empty-apps">No approved apps match your search.</div>';
     }
 
     function showBlocked(msg) {
@@ -975,6 +1018,67 @@
       window.open(targetUrl, '_blank', 'noopener');
     }
 
+    const DEVICE_KEY_DB = 'proca-device-keystore-v1';
+    function openDeviceKeyDb() {
+      return new Promise((resolve,reject) => {
+        const req = indexedDB.open(DEVICE_KEY_DB,1);
+        req.onupgradeneeded = () => req.result.createObjectStore('keys');
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function saveDevicePrivateKey(key) {
+      const db = await openDeviceKeyDb();
+      return new Promise((resolve,reject) => {
+        const tx=db.transaction('keys','readwrite'); tx.objectStore('keys').put(key,'device-signing-key');
+        tx.oncomplete=()=>{db.close();resolve();}; tx.onerror=()=>{db.close();reject(tx.error);};
+      });
+    }
+    async function loadDevicePrivateKey() {
+      const db = await openDeviceKeyDb();
+      return new Promise((resolve,reject) => {
+        const tx=db.transaction('keys','readonly'); const req=tx.objectStore('keys').get('device-signing-key');
+        req.onsuccess=()=>{db.close();resolve(req.result || null);}; req.onerror=()=>{db.close();reject(req.error);};
+      });
+    }
+    function bytesToB64(bytes) {
+      let binary=''; new Uint8Array(bytes).forEach(b=>binary+=String.fromCharCode(b)); return btoa(binary);
+    }
+    function p1363SignatureToDerB64(signature) {
+      const raw = new Uint8Array(signature);
+      if (raw.length !== 64) throw new Error('Unexpected ECDSA signature size.');
+      const integer = (part) => {
+        let i=0; while(i<part.length-1 && part[i]===0) i++;
+        let value=Array.from(part.slice(i)); if(value[0]&0x80) value.unshift(0);
+        return [0x02,value.length,...value];
+      };
+      const r=integer(raw.slice(0,32)), v=integer(raw.slice(32,64));
+      const body=[...r,...v]; return bytesToB64(new Uint8Array([0x30,body.length,...body]));
+    }
+    async function sha256HexBrowser(value) {
+      const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));
+      return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    }
+
+    async function ensureDeviceAccessToken(force=false) {
+      if (!state.deviceId) throw new Error('This browser is not enrolled as a PROCA device.');
+      if (!force && deviceAccessToken && Date.now() < deviceTokenExpiresAt - 30000) return deviceAccessToken;
+      const privateKey = await loadDevicePrivateKey();
+      if (!privateKey) throw new Error('This device signing key is missing. Re-enrol this browser.');
+      const endpoint = `${SUPABASE_URL}/functions/v1/device-token`;
+      const headers = { 'apikey':SUPABASE_ANON_KEY, 'Content-Type':'application/json' };
+      const challengeRes = await fetch(endpoint,{method:'POST',headers,body:JSON.stringify({action:'challenge',device_id:state.deviceId})});
+      const challenge = await challengeRes.json().catch(()=>({}));
+      if (!challengeRes.ok) throw new Error(challenge.error?.message || challenge.message || `Device challenge failed (${challengeRes.status})`);
+      const signature = p1363SignatureToDerB64(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},privateKey,new TextEncoder().encode(challenge.nonce)));
+      const exchangeRes = await fetch(endpoint,{method:'POST',headers,body:JSON.stringify({action:'exchange',device_id:state.deviceId,challenge_token:challenge.challenge_token,signature})});
+      const exchange = await exchangeRes.json().catch(()=>({}));
+      if (!exchangeRes.ok || !exchange.access_token) throw new Error(exchange.error?.message || exchange.message || `Device token exchange failed (${exchangeRes.status})`);
+      deviceAccessToken = exchange.access_token;
+      deviceTokenExpiresAt = Date.now() + Number(exchange.expires_in || 600)*1000;
+      return deviceAccessToken;
+    }
+
     async function enrollDevice() {
       const token = document.getElementById('enrollTokenInput').value.trim();
       const label = document.getElementById('enrollLabelInput').value.trim() || 'Student Browser Device';
@@ -991,28 +1095,43 @@
       btn.textContent = 'Enrolling Device...';
 
       try {
+        if (!window.isSecureContext || !crypto.subtle || !window.indexedDB) throw new Error('Secure HTTPS browser storage and WebCrypto are required for device enrollment.');
+        const pair = await crypto.subtle.generateKey({ name:'ECDSA', namedCurve:'P-256' }, true, ['sign','verify']);
+        const publicJwk = await crypto.subtle.exportKey('jwk',pair.publicKey);
+        const publicSpki = bytesToB64(await crypto.subtle.exportKey('spki',pair.publicKey));
+        const privateJwk = await crypto.subtle.exportKey('jwk',pair.privateKey);
+        const privateKey = await crypto.subtle.importKey('jwk',privateJwk,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+        await saveDevicePrivateKey(privateKey);
+        const proofTimestamp = Date.now();
+        const tokenHash = await sha256HexBrowser(token);
+        const proofMessage = `proca-enroll:${tokenHash.slice(0,16)}:${proofTimestamp}`;
+        const proofSignature = p1363SignatureToDerB64(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},privateKey,new TextEncoder().encode(proofMessage)));
         const res = await fetch(`${SUPABASE_URL}/functions/v1/enroll-device`, {
           method: 'POST',
           headers: { 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            enrollment_token: token,
-            label,
-            model: navigator.userAgent.slice(0, 80),
-            os_version: 'Chrome Web PWA',
-            hardware_id: state.deviceId || ('pwa-' + Math.random().toString(36).slice(2, 10))
+            enroll_token: token, public_key_jwk: {kty:publicJwk.kty,crv:publicJwk.crv,x:publicJwk.x,y:publicJwk.y},
+            public_key_spki: publicSpki, strongbox_backed:false, label,
+            model: navigator.userAgent.slice(0,120), manufacturer:'Browser PWA', os_version:'Android WebView / Chrome',
+            app_version:'PROCA Student PWA 2.0', proof_timestamp:proofTimestamp, proof_signature:proofSignature
           })
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.error || data.message || `HTTP ${res.status}`);
 
         const dev = data.device || data;
+        deviceAccessToken = data.access_token || '';
+        deviceTokenExpiresAt = Date.now() + Number(data.expires_in || 600)*1000;
+        if (!dev.id || !(dev.school_id || data.school?.id)) throw new Error('Enrollment response did not include a device and school identity.');
         state.enrolled = true;
         state.demoMode = false;
         state.deviceId = dev.id || data.device_id || '';
-        state.deviceSecret = data.device_secret || dev.secret || '';
+        state.deviceSecret = ''; // PWA device identity is proven with its non-extractable IndexedDB signing key.
         state.deviceLabel = label;
         state.labName = data.lab_name || 'Lab 02';
-        state.branding.schoolId = dev.school_id || data.school_id || '';
+        state.branding.schoolId = dev.school_id || data.school_id || data.school?.id || '';
+        if (data.school?.name) state.branding.schoolName = data.school.name;
+        if (data.branding) state.branding = {...state.branding, ...data.branding, schoolId:state.branding.schoolId, schoolName:data.school?.name || state.branding.schoolName};
         saveState();
         await fetchBrandingAndPolicy();
         render();
@@ -1028,7 +1147,9 @@
     async function fetchBrandingAndPolicy() {
       const schoolId = state.branding.schoolId;
       if (!schoolId || !navigator.onLine) return;
-      const bearer = (state.session && state.session.accessToken) || SUPABASE_ANON_KEY;
+      // School policies are protected by device-scoped RLS. Never fall back to
+      // anon or a student JWT here: neither is allowed to read the device policy.
+      const bearer = await ensureDeviceAccessToken();
 
       try {
         const bRes = await fetch(`${SUPABASE_URL}/rest/v1/school_branding?school_id=eq.${encodeURIComponent(schoolId)}&select=*,schools(name)`, {
@@ -1040,17 +1161,19 @@
             const b = arr[0];
             const sName = (b.schools && b.schools.name) || state.branding.schoolName;
             state.branding = {
-              schoolId,
-              schoolName: sName,
+              ...state.branding, ...b, schoolId, schoolName: sName,
               welcomeTitle: b.welcome_title || `Welcome to ${sName}`,
               tagline: b.tagline || 'Managed by Proca'
             };
+            const shell = document.getElementById('appShell');
+            if (b.primary_color) shell.style.setProperty('--school-primary',b.primary_color);
+            if (b.accent_color) shell.style.setProperty('--school-accent',b.accent_color);
           }
         }
       } catch {}
 
       try {
-        const pRes = await fetch(`${SUPABASE_URL}/rest/v1/app_policies?school_id=eq.${encodeURIComponent(schoolId)}&is_active=eq.true&select=version,mode,signed_payload&order=version.desc&limit=1`, {
+        const pRes = await fetch(`${SUPABASE_URL}/rest/v1/app_policies?school_id=eq.${encodeURIComponent(schoolId)}&is_active=eq.true&select=version,mode,allowed_packages,blocked_packages,chrome,signed_payload&order=version.desc&limit=1`, {
           headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${bearer}` }
         });
         if (pRes.ok) {
@@ -1062,11 +1185,11 @@
             state.policy = {
               version: row.version || 1,
               mode: row.mode || 'allowlist',
-              allowedPackages: sp.allowed_packages || DEFAULT_APPS.map((a) => a.pkg),
-              blockedPackages: sp.blocked_packages || [],
-              chromeBlocklist: ch.url_blocklist || [],
-              chromeAllowlist: ch.url_allowlist || [],
-              chromeHomepage: ch.homepage_location || 'https://www.google.com'
+              allowedPackages: row.allowed_packages || sp.allowed_packages || [],
+              blockedPackages: row.blocked_packages || sp.blocked_packages || [],
+              chromeBlocklist: (row.chrome || ch).url_blocklist || [],
+              chromeAllowlist: (row.chrome || ch).url_allowlist || [],
+              chromeHomepage: (row.chrome || ch).homepage_location || 'https://www.google.com'
             };
           }
         }
@@ -1081,61 +1204,29 @@
       const password = document.getElementById('loginPassInput').value;
       const errEl = document.getElementById('loginError');
       errEl.classList.add('hidden');
-
-      if (!email || !password) {
-        errEl.textContent = 'Enter email / student ID and password.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      if (state.demoMode && !state.branding.schoolId) {
-        state.session = {
-          userId: 'demo-student',
-          email,
-          displayName: email.split('@')[0] || 'Student',
-          accessToken: '',
-          activeClass: 'S.4 Physics',
-          teacherName: 'Mr. Okello',
-          offlineMode: true
-        };
-        addTrace(`[DEMO_LOGIN] ${email}`);
-        saveState();
-        render();
-        return;
-      }
-
+      if (!email || !password) { errEl.textContent = 'Enter your school email and password.'; errEl.classList.remove('hidden'); return; }
+      if (!navigator.onLine) { errEl.textContent = 'Connect to the internet to sign in securely.'; errEl.classList.remove('hidden'); return; }
       const btn = document.getElementById('loginSubmitBtn');
-      btn.disabled = true;
-      btn.textContent = 'Signing In...';
+      btn.disabled = true; btn.textContent = 'Signing In...';
       try {
-        const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
-          method: 'POST',
-          headers: { 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, password })
-        });
-        const j = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(j.error_description || j.msg || 'Invalid email or password');
-
-        const accessToken = j.access_token;
-        const userId = j.user.id;
-        const displayName = (j.user.user_metadata && j.user.user_metadata.full_name) || email.split('@')[0];
-
-        if (state.branding.schoolId) {
-          const mRes = await fetch(`${SUPABASE_URL}/rest/v1/memberships?user_id=eq.${encodeURIComponent(userId)}&school_id=eq.${encodeURIComponent(state.branding.schoolId)}&is_active=eq.true&select=id,role`, {
-            headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${accessToken}` }
-          });
-          const mArr = await mRes.json().catch(() => []);
-          if (!mArr.length) throw new Error('Account is not assigned to this school.');
-        }
-
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        if (!data.user || !data.session) throw new Error('Supabase did not return a valid student session.');
+        const user = data.user;
+        if (!state.branding.schoolId) throw new Error('This device is not linked to a school. Re-enrol it using a valid school token.');
+        const { data: memberships, error: membershipError } = await supabaseClient
+          .from('memberships').select('id,role,student_identifier,is_active')
+          .eq('user_id', user.id).eq('school_id', state.branding.schoolId).eq('is_active', true);
+        if (membershipError) throw new Error(`Could not verify school membership: ${membershipError.message}`);
+        const membership = (memberships || []).find(m => m.role === 'student');
+        if (!membership) throw new Error('This account is not an active student at this school. Ask your school administrator for access.');
+        const profileResult = await supabaseClient.from('profiles').select('full_name').eq('id', user.id).maybeSingle();
+        if (profileResult.error) throw new Error(`Could not load student profile: ${profileResult.error.message}`);
+        state.demoMode = false;
         state.session = {
-          userId,
-          email,
-          displayName,
-          accessToken,
-          activeClass: 'S.4 Physics',
-          teacherName: 'Mr. Okello',
-          offlineMode: false
+          userId: user.id, email: user.email || email,
+          displayName: profileResult.data?.full_name || user.user_metadata?.full_name || membership.student_identifier || email.split('@')[0],
+          activeClass: '', teacherName: '', offlineMode: false
         };
         addTrace(`[LOGIN] ${email}`);
         saveState();
@@ -1143,78 +1234,23 @@
         await sendHeartbeatAndTraces();
         render();
       } catch (e) {
-        errEl.textContent = e.message || 'Login failed';
+        errEl.textContent = e.message || 'Sign-in failed. Check your credentials and school membership.';
         errEl.classList.remove('hidden');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Log In';
-      }
+      } finally { btn.disabled = false; btn.textContent = 'Log In'; }
     }
 
     async function sendHeartbeatAndTraces() {
-      if (!state.deviceId || state.demoMode || !navigator.onLine) return;
-      const bearer = (state.session && state.session.accessToken) || SUPABASE_ANON_KEY;
+      if (!state.deviceId || !navigator.onLine) return;
       try {
-        const res = await fetch(`${SUPABASE_URL}/functions/v1/device-heartbeat`, {
-          method: 'POST',
-          headers: {
-            'apikey': SUPABASE_ANON_KEY,
-            'Authorization': `Bearer ${bearer}`,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            device_id: state.deviceId,
-            device_secret: state.deviceSecret,
-            school_id: state.branding.schoolId,
-            foreground_package: 'com.proca.mdm.pwa',
-            policy_version: state.policy.version,
-            traces: state.traces || [],
-            user_id: state.session ? state.session.userId : undefined
-          })
-        });
-        if (res.ok) {
-          const j = await res.json().catch(() => ({}));
-          (j.commands || []).forEach((c) => {
-            if (c.command_type === 'LOCK_DEVICE') {
-              state.locked = true;
-              saveState();
-              render();
-            } else if (c.command_type === 'UNLOCK_DEVICE') {
-              state.locked = false;
-              saveState();
-              render();
-            } else if (c.command_type === 'FORCE_LOGOUT') {
-              signOutAndWipe();
-            }
-          });
-        }
-
-        if (state.session && state.session.accessToken && state.traces.length && state.branding.schoolId) {
-          await fetch(`${SUPABASE_URL}/rest/v1/audit_logs`, {
-            method: 'POST',
-            headers: {
-              'apikey': SUPABASE_ANON_KEY,
-              'Authorization': `Bearer ${state.session.accessToken}`,
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              school_id: state.branding.schoolId,
-              action: 'CHROME_APP_TRACE',
-              target_type: 'pwa_device',
-              actor_type: 'student',
-              metadata: {
-                device_id: state.deviceId,
-                student: state.session.email,
-                recent_traces: state.traces.slice(0, 10)
-              }
-            })
-          });
-        }
-      } catch {}
+        // PROCA currently exposes device-token rather than device-heartbeat.
+        // A signed challenge exchange also updates android_devices.last_seen_at.
+        await ensureDeviceAccessToken();
+      } catch (e) { console.warn('Device presence refresh failed:',e.message); }
     }
 
-    function signOutAndWipe() {
+    async function signOutAndWipe() {
       addTrace(`[LOGOUT_WIPE] ${(state.session && state.session.email) || 'student'}`);
+      try { await supabaseClient.auth.signOut({ scope: 'local' }); } catch (e) { console.warn('Supabase sign-out:', e); }
       state.session = null;
       saveState();
       render();
@@ -1299,11 +1335,9 @@
     // Event bindings
     document.getElementById('enrollSubmitBtn').onclick = enrollDevice;
     document.getElementById('demoEnrollBtn').onclick = () => {
-      state.enrolled = true;
-      state.demoMode = true;
-      state.labName = 'Lab 02';
-      saveState();
-      render();
+      const el = document.getElementById('enrollError');
+      el.textContent = 'Preview is for layout testing only. To sign in, enrol this device with a valid school token.';
+      el.classList.remove('hidden');
     };
     document.getElementById('loginSubmitBtn').onclick = signInStudent;
     document.getElementById('togglePassBtn').onclick = () => {
@@ -1316,19 +1350,10 @@
       const id = document.getElementById('offEmailInput').value.trim();
       const pin = document.getElementById('offPinInput').value.trim();
       if (!id || pin.length < 4) return;
+      const el = document.getElementById('loginError');
+      el.textContent = 'Offline PIN authentication is not yet connected to a verified server-side PIN endpoint. Use online Supabase sign-in.';
+      el.classList.remove('hidden');
       document.getElementById('offlinePinModal').classList.add('hidden');
-      state.session = {
-        userId: 'offline-' + id,
-        email: id,
-        displayName: id.split('@')[0],
-        accessToken: '',
-        activeClass: 'S.4 Physics',
-        teacherName: 'Mr. Okello',
-        offlineMode: true
-      };
-      addTrace(`[OFFLINE_LOGIN] ${id}`);
-      saveState();
-      render();
     };
 
     document.getElementById('homeSearchInput').addEventListener('input', renderAppGrid);
@@ -1341,16 +1366,9 @@
 
     document.getElementById('unlockBtn').onclick = () => {
       const pin = document.getElementById('lockPinInput').value.trim();
-      if (pin === state.masterPin || pin === '123456') {
-        state.locked = false;
-        document.getElementById('lockError').classList.add('hidden');
-        saveState();
-        render();
-      } else {
-        const el = document.getElementById('lockError');
-        el.textContent = 'Incorrect Master Admin PIN';
-        el.classList.remove('hidden');
-      }
+      const el = document.getElementById('lockError');
+      el.textContent = 'Unlock must be issued by your school administrator from the PROCA Admin Dashboard.';
+      el.classList.remove('hidden');
     };
 
     document.getElementById('diagCloseBtn').onclick = () => document.getElementById('adminDiagModal').classList.add('hidden');
@@ -1373,7 +1391,27 @@
       });
     }
 
-    render();
+    async function restoreSupabaseSession() {
+      try {
+        const { data, error } = await supabaseClient.auth.getSession();
+        if (error) throw error;
+        if (!data.session) { state.session = null; saveState(); render(); return; }
+        const { data: userData, error: userError } = await supabaseClient.auth.getUser();
+        if (userError || !userData.user) { await supabaseClient.auth.signOut({scope:'local'}); state.session=null; saveState(); render(); return; }
+        if (!state.branding.schoolId) { state.session=null; saveState(); render(); return; }
+        const { data: membershipRows, error: membershipError } = await supabaseClient.from('memberships').select('role,is_active,student_identifier').eq('user_id',userData.user.id).eq('school_id',state.branding.schoolId).eq('is_active',true);
+        if (membershipError || !(membershipRows || []).some(m => m.role === 'student')) { await supabaseClient.auth.signOut({scope:'local'}); state.session=null; saveState(); render(); return; }
+        const { data: profile } = await supabaseClient.from('profiles').select('full_name').eq('id',userData.user.id).maybeSingle();
+        state.session = { userId:userData.user.id, email:userData.user.email || '', displayName:profile?.full_name || userData.user.user_metadata?.full_name || userData.user.email?.split('@')[0] || 'Student', activeClass:'', teacherName:'', offlineMode:false };
+        saveState();
+        if (state.deviceId) await ensureDeviceAccessToken();
+        await fetchBrandingAndPolicy(); render();
+      } catch (e) { console.warn('Session restore failed:',e); state.session=null; saveState(); render(); }
+    }
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_OUT' && state.session) { state.session=null; saveState(); render(); }
+    });
+    restoreSupabaseSession();
   </script>
 </body>
 </html>
